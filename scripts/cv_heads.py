@@ -50,12 +50,21 @@ def main():
     ap.add_argument("--features", nargs="+", required=True)
     ap.add_argument("--flip-train", action="store_true")
     ap.add_argument("--tta", action="store_true")
+    ap.add_argument("--block-weight", default="none", choices=["none", "sqrt", "equal"])
+    ap.add_argument("--split-seed", type=int, default=None,
+                    help="use a fresh stratified 5-fold split with this seed instead of data/splits/folds.csv "
+                         "(repeated CV, to check that a gain is not just luck of one split)")
     a = ap.parse_args()
     t0 = time.time()
 
     df = load_folds()
+    if a.split_seed is not None:
+        from sklearn.model_selection import StratifiedKFold
+        skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=a.split_seed)
+        for k, (_, v) in enumerate(skf.split(df, df.Age)):
+            df.loc[df.index[v], "fold"] = k
     names = list(df.Image)
-    X = build(names, a.features)
+    X, blocks = build(names, a.features, return_blocks=True)
     Xf = build(names, a.features, flip=True) if (a.flip_train or a.tta) else None
     y = df.Age.values.astype(float)
     gid = np.arange(len(y))  # group id = image index, so an image and its mirror stay together
@@ -69,7 +78,7 @@ def main():
         if a.flip_train:
             Xtr, ytr, gtr = np.vstack([Xtr, Xf[tr]]), np.concatenate([ytr, ytr]), np.concatenate([gtr, gtr])
 
-        search = make_search(a.head, X.shape[1])
+        search = make_search(a.head, X.shape[1], blocks, a.block_weight)
         search.fit(Xtr, ytr, groups=gtr)
         params.append({k2.split("__")[-1]: v for k2, v in search.best_params_.items()})
         best = search.best_estimator_
@@ -95,7 +104,7 @@ def main():
               f"iso-cal {rmse(y[va], oof['iso-cal'][va]):.3f}  params {params[-1]}")
 
     allowed = sorted(set(y))  # the 26 ages seen in training
-    tag = f"{a.head}_{'+'.join(a.features)}{'_fliptrain' if a.flip_train else ''}{'_tta' if a.tta else ''}"
+    tag = f"{a.head}_{'+'.join(a.features)}{'_fliptrain' if a.flip_train else ''}{'_tta' if a.tta else ''}{'_bw-' + a.block_weight if a.block_weight != 'none' else ''}{f'_seed{a.split_seed}' if a.split_seed is not None else ''}"
     print(f"\n{tag}  ({time.time() - t0:.0f}s)")
     print(f"{'variant':10s} {'RMSE':>7s} {'snapped':>8s}")
     out = ROOT / "results" / "experiments.csv"

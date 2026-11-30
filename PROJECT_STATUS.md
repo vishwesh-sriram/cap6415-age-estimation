@@ -1,6 +1,6 @@
 # PROJECT_STATUS — CAP6415 Competition 1: Generative Prompt Age Estimation
 
-_Last updated: 2026-11-30 (Phase 6 prep: submission pipeline built)_
+_Last updated: 2026-11-30 (Phase 4: block weighting adopted, config v2)_
 
 **Project location:** `~/Projects/cap6415-age-estimation` (outside iCloud). **Environment:** `conda activate cap6415`.
 
@@ -83,7 +83,7 @@ Note: this project folder is inside **iCloud Drive**. That is fine for code, but
 ## Next action
 - User: confirm the Kaggle account is registered with vsriram2025@fau.edu (competition rule 1).
 - User: send the exact deadline from Overview → Timeline.
-- Next technical ideas: per-block feature weighting for the RBF kernel; re-check isotonic calibration (4.708 vs 4.792 raw); face-crop features; fine-tuning.
+- Next technical ideas: face-crop features (needs a small detector download, approval required); fine-tuning; possibly use repeated-CV for every future decision.
 - User: confirm the Kaggle account uses the FAU email.
 - User (later): find the exact deadline time on the Overview page.
 
@@ -140,6 +140,17 @@ New models: DINOv2 ViT-L/14 (timm, Apache-2.0, 2048-d, 367 s for 472 images) and
 | all six + linear calibration | 4.779 | 4.892 |
 
 Best per-fold (raw): 4.78 / 4.87 / 5.11 / 4.83 / 4.33. By age band: 3.37 / 3.22 / 3.81 / 5.74 / 6.13 (80+ mean error −1.65). Caveat: about 20 configurations have now been compared on the same folds, so the best score is slightly optimistic (selection bias).
+
+### Block weighting (all six blocks, kernel ridge; `--block-weight`)
+After standardisation, big blocks (DINOv2-L: 2048 columns) dominated the RBF distance over small ones (age-text: 110). `BlockWeighter` rescales each block. Because single-split differences were within noise, the comparison was **repeated on 4 different 5-fold splits** (seeds 42, 1, 2, 3; `--split-seed`):
+| Weighting | seed 42 | seed 1 | seed 2 | seed 3 | **mean** |
+|---|---|---|---|---|---|
+| none | 4.792 | 4.827 | 4.802 | 4.976 | 4.849 |
+| sqrt | 4.734 | 4.750 | 4.757 | 4.904 | 4.786 |
+| **equal** | **4.725** | 4.719 | 4.765 | 4.880 | **4.772** |
+| equal + isotonic | 4.688 | 4.744 | 4.692 | 4.885 | 4.752 |
+Decision: **adopt equal weighting** (better than none on 4/4 splits, about −0.08). Isotonic calibration helps on only 2/4 splits (mean −0.02), so it is **not adopted** (too small and inconsistent). SVR with equal weighting: 4.762 (not better).
+Config v2 `kr_all6_bweq`: mock hold-out RMSE 4.504 (= CV fold 0) ✓; final model sha256 07cb82efebabc84c…; new draft `submissions/draft_2026-11-30_kr_all6_bweq.csv` validated (predictions moved by 0.65 years on average vs v1). Not submitted. Tests: 13 passed.
 
 Conclusions from the first Phase 4 table: (1) a non-linear head helps (5.43 → 5.19); (2) **mirroring hurts**; (3) calibration gains (≤0.01) are within fold noise (per-fold std ≈0.2), so the default stays raw; (4) snapping hurts on average; (5) heads are almost interchangeable (error correlation 0.978), so averaging heads gives nothing. Gains must come from features.
 Kernel ridge chosen parameters: alpha 0.03–0.1, gamma 0.25/d (inside the grid, not at its edges).

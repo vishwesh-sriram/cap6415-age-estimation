@@ -20,8 +20,9 @@ def _one(name: str, flip: bool):
     return load_cached(name, hflip=flip)
 
 
-def build(names, feature_sets, flip: bool = False) -> np.ndarray:
-    """Return an (n_images, n_features) matrix in the order of `names`."""
+def build(names, feature_sets, flip: bool = False, return_blocks: bool = False):
+    """Return an (n_images, n_features) matrix in the order of `names`
+    (plus the list of block widths if return_blocks=True)."""
     blocks = []
     for fs in feature_sets:
         cached_names, feats = _one(fs, flip)
@@ -30,4 +31,5 @@ def build(names, feature_sets, flip: bool = False) -> np.ndarray:
         if missing:
             raise KeyError(f"{len(missing)} images missing from cache '{fs}' (flip={flip}); re-run extraction")
         blocks.append(feats[[idx[n] for n in names]])
-    return np.concatenate(blocks, axis=1).astype(np.float64)
+    X = np.concatenate(blocks, axis=1).astype(np.float64)
+    return (X, [b.shape[1] for b in blocks]) if return_blocks else X

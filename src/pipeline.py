@@ -19,8 +19,8 @@ def load_config(path) -> dict:
 def fit(names, ages, cfg):
     """Fit the configured head on the given training images. Returns (model, chosen_params)."""
     np.random.seed(cfg["seed"])
-    X = build(list(names), cfg["features"])
-    search = make_search(cfg["head"], X.shape[1])
+    X, blocks = build(list(names), cfg["features"], return_blocks=True)
+    search = make_search(cfg["head"], X.shape[1], blocks, cfg.get("block_weight", "none"))
     search.fit(X, np.asarray(ages, dtype=float), groups=np.arange(len(ages)))
     params = {k.split("__")[-1]: float(v) for k, v in search.best_params_.items()}
     return search.best_estimator_, params

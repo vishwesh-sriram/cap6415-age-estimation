@@ -1,6 +1,6 @@
 {
   "config": {
-    "name": "kr_all6",
+    "name": "kr_all6_bweq",
     "features": [
       "clip_l14",
       "dinov2_b14",
@@ -10,20 +10,21 @@
       "siglip2_so400m_agetext"
     ],
     "head": "kernel_ridge",
+    "block_weight": "equal",
     "calibration": "none",
     "seed": 42,
     "missing_image_fill": "train_mean"
   },
   "chosen_params": {
     "alpha": 0.03,
-    "gamma": 4.367575122292103e-05
+    "gamma": 0.041666666666666664
   },
   "n_train": 424,
-  "train_seconds": 3.3,
+  "train_seconds": 3.5,
   "python": "3.11.18",
   "machine": "arm64",
   "sklearn": "1.9.1",
   "torch": "2.15.0",
-  "model_path": "kr_all6.joblib",
-  "sha256": "beacdf41e41306b260dd0afd62aa8c93ba097259bb4715a4e85a8432c8cba611"
+  "model_path": "kr_all6_bweq.joblib",
+  "sha256": "07cb82efebabc84c897a3ea09c068b5246a4690704daf6fc74fcac7cf8e46a46"
 }
