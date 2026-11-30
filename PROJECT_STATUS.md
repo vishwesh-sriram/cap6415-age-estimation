@@ -1,0 +1,94 @@
+# PROJECT_STATUS — CAP6415 Competition 1: Generative Prompt Age Estimation
+
+_Last updated: 2026-11-30 (Phase 2 started: audit, split, baseline)_
+
+**Project location:** `~/Projects/cap6415-age-estimation` (outside iCloud). **Environment:** `conda activate cap6415`.
+
+## Confirmed facts (from brief pages 1–7, Kaggle screenshots and the user)
+- Solo entrant. User has **joined** the competition. User says **AI assistance is permitted**.
+- Task: predict the age written in the image-generation prompt (not necessarily the apparent age). Metric: RMSE, lower is better.
+- Submission CSV: header `Image,Age`. The local `sample-solution.csv` matches `test.csv` order exactly (96 rows, every Age = 45 as a placeholder).
+- Course marks: documentation 10, reproducibility 10, complexity 10, leaderboard 20. Rank-to-marks conversion is unknown.
+- Course deadline stated as 2026-12-08. Exact cutoff time and timezone **not yet verified**.
+- Public leaderboard snapshot 2026-11-30: 4.76, 4.85, 4.88, 5.33, 5.72, 6.36, 6.87, 7.70. About 50% public / 50% private.
+
+## Competition Rules tab (screenshot, 2026-11-30)
+User has **accepted the rules**. Competition-specific rules:
+1. Register only with the Kaggle account tied to the student's FAU email address. → User must confirm their Kaggle account uses their FAU email.
+2. Teams of two must notify the instructor; only the captain enters. → Not relevant (solo).
+3. **Any use of AI must be disclosed.** → README needs an "AI use disclosure" section describing how Claude Code was used.
+Nothing on this page bans pretrained models or external data.
+
+## Kaggle Foundational Rules (read in full from screenshots, sections 1–18)
+These override the competition rules if the two conflict. The parts that affect us:
+- **No clause bans pretrained models or external data.** There is no "External Data and Tools" section.
+- **6c (open source):** any open-source code used in the model must have an OSI-approved licence that allows commercial use (MIT, Apache-2.0, BSD and similar). → Use only such libraries and weights, record each licence in the README, and **avoid "non-commercial" models** (for example InsightFace models).
+- **4b:** no hand labelling or human guessing of validation or test images. → We never look at test images to estimate ages; predictions come from the model only.
+- **5a:** one Kaggle account only. **5d/6a:** no private sharing of code with other students; public sharing on Kaggle forums is allowed.
+- **14a:** the submission must be your own work. Together with the course rule, AI help must be disclosed.
+- **3a:** the deadline timezone is the participant's responsibility.
+- **7a/18e:** the final ranking uses the **private leaderboard only**. **18a:** which test images are public and which are private is not revealed.
+
+## Data tab (screenshot)
+475 files, 28.79 MB = 472 JPGs + 3 CSVs, which is exactly what is in this folder, so **the local copy is complete**. The page calls the training file `train.csv`; the real file is `training.csv`. Licence: "Subject to Competition Rules", so the data must not be put on GitHub.
+
+## Submissions tab (screenshot)
+0 submissions so far. "Select up to **1** submission that will count towards your final leaderboard score; if none is selected, Kaggle auto-selects from your best scoring." The daily submission limit is not shown on this page.
+
+## Data audit (read-only, run 2026-11-30 on this Mac)
+| Item | Result |
+|---|---|
+| `training.csv` | 424 rows, columns `Image,Age`, 424 unique IDs, no missing ages |
+| `images/training/` | 424 JPGs, each matching one label row exactly |
+| Ages | Integers 4–103, **only 26 distinct values**, about 13–19 images each (close to uniform) |
+| Age stats | mean 52.14, std 29.52, median 55 |
+| `test.csv` | 96 IDs, no overlap with training |
+| `images/validation/` | 48 JPGs, all listed in `test.csv`. The other 48 test images are **not present yet** (probably the private half, released later) |
+| Image format | All 472 images are 640×640 RGB. None corrupt |
+| CSV encoding | Files start with a UTF-8 BOM (code must read them with `encoding="utf-8-sig"`) |
+| Visual check (3 images) | Single-person portraits. One image labelled 51 looks much older, which confirms prompt age ≠ apparent age |
+
+Mean-age baseline on the training set itself: RMSE ≈ 29.5 (not a validation score yet).
+
+## Machine
+MacBook, Apple M4, 24 GB RAM, macOS 26.5.1, 301 GB free disk. Python 3.11.7 (Anaconda), PyTorch 2.2.2 with Apple-GPU (MPS) support, git 2.50.1, Homebrew. Kaggle CLI is not installed. Internet access to PyPI works.
+The Anaconda "base" environment is inconsistent (transformers 5.4 needs torch ≥ 2.4 but torch is 2.2.2), so we will **not** use it for the project. A fresh, separate environment is used instead.
+
+### Workspace (set up 2026-11-30, verified)
+- Folder `~/Projects/cap6415-age-estimation` with `data/raw/` (copied from iCloud; `diff`/`cmp` confirmed it is byte-identical), plus `configs/ src/ scripts/ notebooks/ tests/ results/ docs/`.
+- **Root cause found:** `/opt/anaconda3` is an **Intel (x86_64) Anaconda** running under Rosetta, so pip could only install the old torch 2.2.2. Fix: created the env with `CONDA_SUBDIR=osx-arm64` so it is **native arm64**.
+- Env `cap6415`: Python 3.11.18 (arm64), torch 2.15.0, torchvision 0.29.2, timm 1.0.31, open_clip 4.2.2, scikit-learn 1.9.1, pandas 3.1.1, numpy 2.4.6, Pillow 13.0.0, pytest 9.2.0. Apple GPU (MPS) available = True. Smoke test: 20 matrix multiplies took CPU 0.22 s vs GPU 0.12 s; the training CSV and an image load correctly.
+- Exact versions are frozen in `requirements-lock.txt` (54 packages).
+Note: this project folder is inside **iCloud Drive**. That is fine for code, but large files (virtual environments, cached models) should not live here.
+
+## Open questions / blockers
+1. ~~Pretrained weights~~: RESOLVED. Allowed if OSI-licensed and commercial use is permitted (rule 6c).
+2. Submission limits: the final choice is 1 selected submission (confirmed). The daily limit is unknown; the Submit dialog should show it.
+3. Exact deadline time and timezone. When will the remaining 48 test images be released?
+4. Is the 26-value age set in training the same set used for the test labels? (This affects whether rounding to allowed values helps; it has to be checked on validation first.)
+5. Leaderboard-to-marks conversion (ask the professor if needed).
+
+## Decisions
+- Competition 1 only. No work on Competitions 2–4 unless there is a strong reason later.
+
+## Completed
+- [x] Read brief, inspected folder, audited data (read-only), detected hardware.
+- [x] Read the Competition and Foundational rules, and the Data and Submissions tabs.
+- [x] Created the project folder outside iCloud, copied the data, built the native arm64 env and verified it.
+- [x] `git init` (branch main) and a `.gitignore` that excludes data/raw, images, weights and secrets. Files are staged; **no commit yet** (Git name/email not configured).
+- [x] `src/metrics.py` RMSE with 4 unit tests, plus `tests/test_splits.py` (2 tests). `pytest`: 6 passed.
+- [x] `scripts/audit_data.py` → `results/data_audit.md` and `results/age_distribution.png`. Findings: no corrupt files, 0 exact duplicates, 0 near duplicates (dHash ≤10/256; the closest pair is 31). Metadata is scrubbed, identical across files, and never used.
+- [x] `scripts/make_splits.py` → `data/splits/folds.csv`: 5-fold StratifiedKFold by age, seed 42, folds of 85/85/85/85/84, every age present in every fold (2–4 images each). No grouping needed (no near duplicates). No separate final hold-out: with 424 images, out-of-fold CV is the main judge of models.
+
+## Next action
+- User: give the name and email to use for Git commits (the email can be GitHub's private noreply address).
+- Next technical step: Phase 3 model 1, frozen pretrained image embeddings (CLIP / DINOv2, after checking licences) with Ridge regression, scored on the same 5 folds.
+- User: confirm the Kaggle account uses the FAU email.
+- User (later): find the exact deadline time on the Overview page.
+
+## Experiment log (real results only)
+| Experiment | 5-fold OOF RMSE | Notes |
+|---|---|---|
+| baseline_mean | **29.490** | predict the training-fold mean age (about 52) for every image |
+
+No submission made yet. Every score is also appended by the scripts to `results/experiments.csv`.

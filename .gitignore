@@ -1,0 +1,25 @@
+# --- Competition data: licence is "Subject to Competition Rules", never publish ---
+data/raw/
+data/cache/
+*.jpg
+*.jpeg
+*.png.tmp
+
+# --- Model weights and big artifacts (share download instructions instead) ---
+checkpoints/*.pt
+checkpoints/*.pth
+checkpoints/*.safetensors
+*.npy
+*.npz
+
+# --- Secrets: never commit ---
+.env
+kaggle.json
+*.key
+
+# --- Python / OS clutter ---
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store

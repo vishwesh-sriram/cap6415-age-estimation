@@ -1,0 +1,2 @@
+experiment,cv_rmse,notes
+baseline_mean,29.4899,predict train-fold mean age; 5-fold stratified seed 42
