@@ -63,7 +63,7 @@ Note: this project folder is inside **iCloud Drive**. That is fine for code, but
 
 ## Open questions / blockers
 1. ~~Pretrained weights~~: RESOLVED. Allowed if OSI-licensed and commercial use is permitted (rule 6c).
-2. Submission limits: the final choice is 1 selected submission (confirmed). The daily limit is unknown; the Submit dialog should show it.
+2. Submission limits: CONFIRMED from the Submit dialog (2026-11-30 ~15:15 IST): **1 submission per day**, resetting about 00:00 UTC (05:30 IST). The final choice is 1 selected submission. **Keep the final day's slot for the real submission.**
 3. Exact deadline time and timezone. **The Mac's clock is set to UTC+05:30 (India Standard Time)**, so the Kaggle deadline (usually shown in UTC) must be converted to local time. When will the remaining 48 test images be released?
 4. Is the 26-value age set in training the same set used for the test labels? (This affects whether rounding to allowed values helps; it has to be checked on validation first.)
 5. Leaderboard-to-marks conversion (ask the professor if needed).
