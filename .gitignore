@@ -29,3 +29,6 @@ checkpoints/*.joblib
 
 # Mock hold-out outputs (regenerable)
 submissions/mock_*
+
+# Third-party detector weights (download instructions in checkpoints/README.md)
+*.onnx

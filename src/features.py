@@ -4,6 +4,7 @@ Feature set names:
   clip_l14          CLIP image embedding (768)
   dinov2_b14        DINOv2 CLS + mean-patch embedding (1536)
   <model>_agetext  similarity (CLIP or SigLIP) to "a photo of a N-year-old person", N=1..110 (110)
+Append _face to any name (e.g. siglip2_so400m_face, siglip2_so400m_face_agetext) for face-crop features.
 flip=True returns the same features computed on left-right mirrored images.
 """
 import numpy as np
@@ -15,7 +16,8 @@ def _one(name: str, flip: bool):
     if name.endswith("_agetext"):
         base = name[: -len("_agetext")]
         names, img = load_cached(base, hflip=flip)
-        T = np.load(CACHE_DIR / f"{base}_age_text.npy")  # written by scripts/clip_zero_shot.py --model <base>
+        model = base[: -len("_face")] if base.endswith("_face") else base  # face crops reuse the model's text embeddings
+        T = np.load(CACHE_DIR / f"{model}_age_text.npy")  # written by scripts/clip_zero_shot.py --model <model>
         return names, img @ T.T
     return load_cached(name, hflip=flip)
 

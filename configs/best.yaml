@@ -1,14 +1,21 @@
 # Final model configuration. Frozen once selected; change only with a new CV result.
-# v2 selected 2026-11-30: equal block weighting. Nested CV RMSE 4.725 on the saved split;
-# mean 4.772 over 4 splits (seeds 42,1,2,3) vs 4.849 without weighting (better on 4/4 splits).
-name: kr_all6_bweq
+# v3 selected 2026-11-30: full-image + face-crop features, equal block weighting.
+# Repeated CV (4 splits, seeds 42,1,2,3): mean RMSE 4.580 [4.474, 4.514, 4.648, 4.683]
+#   vs v2 (full images only) 4.772 -> better on 4/4 splits.
+name: kr_full6_face4_bweq
 features:            # cached embeddings, see src/features.py and scripts/extract_all.sh
+  # full images
   - clip_l14
   - dinov2_b14
   - dinov2_l14
   - clip_l14_agetext
   - siglip2_so400m
   - siglip2_so400m_agetext
+  # face crops (scripts/make_face_crops.py, OpenCV YuNet, margin 1.15)
+  - dinov2_b14_face
+  - clip_l14_face
+  - siglip2_so400m_face
+  - dinov2_l14_face
 head: kernel_ridge   # hyperparameters chosen by 5-fold GridSearchCV on the training data
 block_weight: equal  # each feature block gets equal total influence (src/heads.py BlockWeighter)
 calibration: none    # isotonic helped on only 2/4 splits (mean -0.02): not adopted

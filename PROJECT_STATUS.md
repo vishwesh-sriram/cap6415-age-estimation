@@ -1,6 +1,6 @@
 # PROJECT_STATUS — CAP6415 Competition 1: Generative Prompt Age Estimation
 
-_Last updated: 2026-11-30 (Phase 4: block weighting adopted, config v2)_
+_Last updated: 2026-11-30 (Phase 4: face crops adopted, config v3)_
 
 **Project location:** `~/Projects/cap6415-age-estimation` (outside iCloud). **Environment:** `conda activate cap6415`.
 
@@ -83,7 +83,7 @@ Note: this project folder is inside **iCloud Drive**. That is fine for code, but
 ## Next action
 - User: confirm the Kaggle account is registered with vsriram2025@fau.edu (competition rule 1).
 - User: send the exact deadline from Overview → Timeline.
-- Next technical ideas: face-crop features (needs a small detector download, approval required); fine-tuning; possibly use repeated-CV for every future decision.
+- Next technical ideas: the remaining weak spot is ages 60+ (RMSE about 5.8 vs about 2.8 below 40); possibly fine-tuning. All decisions via `scripts/repeated_cv.py` (4 splits).
 - User: confirm the Kaggle account uses the FAU email.
 - User (later): find the exact deadline time on the Overview page.
 
@@ -151,6 +151,28 @@ After standardisation, big blocks (DINOv2-L: 2048 columns) dominated the RBF dis
 | equal + isotonic | 4.688 | 4.744 | 4.692 | 4.885 | 4.752 |
 Decision: **adopt equal weighting** (better than none on 4/4 splits, about −0.08). Isotonic calibration helps on only 2/4 splits (mean −0.02), so it is **not adopted** (too small and inconsistent). SVR with equal weighting: 4.762 (not better).
 Config v2 `kr_all6_bweq`: mock hold-out RMSE 4.504 (= CV fold 0) ✓; final model sha256 07cb82efebabc84c…; new draft `submissions/draft_2026-11-30_kr_all6_bweq.csv` validated (predictions moved by 0.65 years on average vs v1). Not submitted. Tests: 13 passed.
+
+### Face crops (user approved the OpenCV + YuNet install, 2026-11-30)
+`opencv-python-headless` 5.1.0 (Apache-2.0) + YuNet `face_detection_yunet_2023mar.onnx` (MIT, sha256 8f2383e4…). `scripts/make_face_crops.py`: face found in 471/472 images (1 falls back to the full image: eva4d3o0.jpg; 4 images have more than one face, and the most confident is used). The first margin of 1.8 gave crops equal to the whole image for 269/472, because the portraits are already close-ups → **tightened to 1.15** (median crop 420 px, resized to 448).
+Single blocks, kernel ridge, saved split: full → face
+| Model | Full image | Face crop |
+|---|---|---|
+| DINOv2-B | 5.680 | **4.863** |
+| DINOv2-L | 5.444 | 4.903 |
+| CLIP L/14 | 5.575 | 5.132 |
+| SigLIP 2 | **5.060** | 5.153 |
+| CLIP / SigLIP age-text on faces | | 5.453 / 5.457 |
+Repeated CV (`scripts/repeated_cv.py`, equal block weighting):
+| Setup | Splits 42 / 1 / 2 / 3 | Mean |
+|---|---|---|
+| A: v2, six full-image blocks | 4.725 / 4.719 / 4.765 / 4.880 | 4.772 |
+| B: A + DINOv2-B face | 4.584 / 4.615 / 4.663 / 4.758 | 4.655 |
+| C: A + DINOv2-B, CLIP, SigLIP face | 4.503 / 4.541 / 4.699 / 4.714 | 4.614 |
+| D: C + face age-text (×2) | 4.532 / 4.587 / 4.745 / 4.755 | 4.655 |
+| **E: C + DINOv2-L face (config v3)** | **4.474 / 4.514 / 4.648 / 4.683** | **4.580** |
+E beats A and C on 4/4 splits → adopted. Face age-text hurts (D), so it is not used.
+v3 by age band: 2.81 / 2.83 / 3.56 / 5.89 / 5.73 (0–19 … 80+); mean errors 60–79 +1.74, 80+ −2.08.
+Mock hold-out 4.382 = CV fold 0 ✓. Final model `kr_full6_face4_bweq` (alpha 0.03, gamma 0.025), sha256 a262527133d2f82d…. Draft `submissions/draft_2026-11-30_v3_face.csv` validated, not submitted. `scripts/extract_all.sh` now includes the face steps.
 
 Conclusions from the first Phase 4 table: (1) a non-linear head helps (5.43 → 5.19); (2) **mirroring hurts**; (3) calibration gains (≤0.01) are within fold noise (per-fold std ≈0.2), so the default stays raw; (4) snapping hurts on average; (5) heads are almost interchangeable (error correlation 0.978), so averaging heads gives nothing. Gains must come from features.
 Kernel ridge chosen parameters: alpha 0.03–0.1, gamma 0.25/d (inside the grid, not at its edges).

@@ -23,13 +23,23 @@ def main():
     ap.add_argument("--model", required=True, choices=["clip_l14", "siglip2_so400m", "dinov2_b14", "dinov2_l14"])
     ap.add_argument("--hflip", action="store_true")
     ap.add_argument("--batch-size", type=int, default=16)
+    ap.add_argument("--source", default="full", choices=["full", "face"],
+                    help="full = original images; face = crops from scripts/make_face_crops.py")
     a = ap.parse_args()
 
     train = load_train()
     test_ids = [f for f in read_csv(TEST_CSV).Image if (TEST_IMG_DIR / f).exists()]
     names = list(train.Image) + test_ids
     paths = [str(TRAIN_IMG_DIR / f) for f in train.Image] + [str(TEST_IMG_DIR / f) for f in test_ids]
-    print(f"device={get_device()}  model={a.model}  hflip={a.hflip}  images={len(paths)} "
+    cache_name = a.model
+    if a.source == "face":
+        face_dir = CACHE_DIR / "faces"
+        paths = [str(face_dir / f) for f in names]
+        missing = [p for p in paths if not Path(p).exists()]
+        if missing:
+            sys.exit(f"{len(missing)} face crops missing; run scripts/make_face_crops.py first")
+        cache_name = f"{a.model}_face"
+    print(f"device={get_device()}  model={a.model}  source={a.source}  hflip={a.hflip}  images={len(paths)} "
           f"({len(train)} train + {len(test_ids)} released test)")
 
     t = time.time()
@@ -38,8 +48,8 @@ def main():
     if not np.isfinite(feats).all():
         raise RuntimeError("Embeddings contain NaN/inf - check the device or model")
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    np.savez(cache_path(a.model, a.hflip), names=np.array(names), feats=feats.astype(np.float32))
-    print(f"saved {cache_path(a.model, a.hflip).name}: shape {feats.shape}, {dt:.1f}s ({dt / len(paths) * 1000:.0f} ms/image)")
+    np.savez(cache_path(cache_name, a.hflip), names=np.array(names), feats=feats.astype(np.float32))
+    print(f"saved {cache_path(cache_name, a.hflip).name}: shape {feats.shape}, {dt:.1f}s ({dt / len(paths) * 1000:.0f} ms/image)")
 
 
 if __name__ == "__main__":
