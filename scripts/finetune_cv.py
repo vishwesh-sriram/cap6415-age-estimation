@@ -39,7 +39,7 @@ def main():
     img_dir = ROOT / "data" / "cache" / "faces" if a.source == "face" else TRAIN_IMG_DIR
     paths = np.array([str(img_dir / n) for n in df.Image])
     y = df.Age.values.astype(float)
-    tag = f"ft_dinov2b_{a.source}_{a.img_size}_e{a.epochs}"
+    tag = f"ft_dinov2b_{a.source}_{a.img_size}_e{a.epochs}" + (f"_lrb{a.lr_backbone:g}" if a.lr_backbone != 2e-5 else "")
     oof = np.full(len(y), np.nan)
     logs = {}
     t0 = time.time()
