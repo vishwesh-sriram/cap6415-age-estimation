@@ -1,0 +1,29 @@
+{
+  "config": {
+    "name": "kr_all6",
+    "features": [
+      "clip_l14",
+      "dinov2_b14",
+      "dinov2_l14",
+      "clip_l14_agetext",
+      "siglip2_so400m",
+      "siglip2_so400m_agetext"
+    ],
+    "head": "kernel_ridge",
+    "calibration": "none",
+    "seed": 42,
+    "missing_image_fill": "train_mean"
+  },
+  "chosen_params": {
+    "alpha": 0.03,
+    "gamma": 4.367575122292103e-05
+  },
+  "n_train": 424,
+  "train_seconds": 3.3,
+  "python": "3.11.18",
+  "machine": "arm64",
+  "sklearn": "1.9.1",
+  "torch": "2.15.0",
+  "model_path": "kr_all6.joblib",
+  "sha256": "beacdf41e41306b260dd0afd62aa8c93ba097259bb4715a4e85a8432c8cba611"
+}

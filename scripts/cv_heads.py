@@ -28,38 +28,15 @@ import time
 from pathlib import Path
 
 import numpy as np
-from sklearn.compose import TransformedTargetRegressor
 from sklearn.isotonic import IsotonicRegression
-from sklearn.kernel_ridge import KernelRidge
-from sklearn.linear_model import LinearRegression, Ridge
-from sklearn.model_selection import GridSearchCV, GroupKFold, cross_val_predict
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVR
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import GroupKFold, cross_val_predict
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.data import ROOT, load_folds  # noqa: E402
 from src.features import build  # noqa: E402
+from src.heads import AGE_MAX, AGE_MIN, make_search  # noqa: E402
 from src.metrics import rmse  # noqa: E402
-
-AGE_MIN, AGE_MAX = 4, 103
-
-
-def make_search(head: str, n_features: int):
-    """Pipeline (scale X -> head), with y standardised too, plus its hyperparameter grid."""
-    if head == "ridge":
-        est, grid = Ridge(), {"alpha": np.logspace(0, 5, 16)}
-    elif head == "kernel_ridge":
-        est, grid = KernelRidge(kernel="rbf"), {"alpha": [0.003, 0.01, 0.03, 0.1, 0.3],
-                                                "gamma": [g / n_features for g in (0.0625, 0.125, 0.25, 0.5, 1)]}
-    elif head == "svr":
-        est, grid = SVR(kernel="rbf"), {"C": [1, 3, 10, 30], "epsilon": [0.05, 0.1, 0.2],
-                                        "gamma": [g / n_features for g in (0.5, 1, 2)]}
-    else:
-        raise ValueError(head)
-    model = TransformedTargetRegressor(regressor=make_pipeline(StandardScaler(), est), transformer=StandardScaler())
-    grid = {f"regressor__{est.__class__.__name__.lower()}__{k}": v for k, v in grid.items()}
-    return GridSearchCV(model, grid, cv=GroupKFold(n_splits=5), scoring="neg_root_mean_squared_error", n_jobs=-1)
 
 
 def snap(pred, allowed):

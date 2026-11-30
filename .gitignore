@@ -23,3 +23,9 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 .DS_Store
+
+# Trained heads (contain image-derived features)
+checkpoints/*.joblib
+
+# Mock hold-out outputs (regenerable)
+submissions/mock_*

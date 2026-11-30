@@ -1,6 +1,6 @@
 # PROJECT_STATUS — CAP6415 Competition 1: Generative Prompt Age Estimation
 
-_Last updated: 2026-11-30 (Phase 4: larger backbones added)_
+_Last updated: 2026-11-30 (Phase 6 prep: submission pipeline built)_
 
 **Project location:** `~/Projects/cap6415-age-estimation` (outside iCloud). **Environment:** `conda activate cap6415`.
 
@@ -82,9 +82,20 @@ Note: this project folder is inside **iCloud Drive**. That is fine for code, but
 
 ## Next action
 - User: confirm the Kaggle account is registered with vsriram2025@fau.edu (competition rule 1).
-- Next technical ideas: per-block feature weighting for the RBF kernel (large blocks currently dominate the distance); re-check isotonic calibration (4.708 vs 4.792 raw); face-crop features; fine-tuning. Also build the end-to-end predict + CSV-validation script before any submission.
+- User: approve (or not) a **practice submission** of `submissions/draft_2026-11-30_kr_all6.csv` (48 real predictions + 48 placeholders) to check that the format is accepted and how the public split is scored.
+- User: send the exact deadline from Overview → Timeline.
+- Next technical ideas: per-block feature weighting for the RBF kernel; re-check isotonic calibration (4.708 vs 4.792 raw); face-crop features; fine-tuning.
 - User: confirm the Kaggle account uses the FAU email.
 - User (later): find the exact deadline time on the Overview page.
+
+## Submission pipeline (built 2026-11-30)
+- `configs/best.yaml` (kr_all6: six feature blocks, kernel ridge, no calibration). `src/pipeline.py` (fit/predict), `src/heads.py` (shared with CV), `src/validate.py`.
+- `scripts/extract_all.sh` → `scripts/train_final.py` → `scripts/predict.py` → `scripts/validate_submission.py`. `scripts/mock_holdout.py` is the end-to-end mock.
+- **Mock hold-out (train folds 1–4, save, reload, predict fold 0): RMSE 4.779, identical to CV fold 0 → inference preprocessing matches training.** Mock CSV passed validation.
+- Final model trained on all 424 images in 3.3 s; params alpha 0.03, gamma 4.37e-5; `checkpoints/kr_all6.joblib` sha256 beacdf41e41306b2… (full hash in `results/final_model_info.json`).
+- Draft `submissions/draft_2026-11-30_kr_all6.csv`: 96 rows, 48 predicted (range 6.3–98.9, mean 47.7) + 48 placeholders (52.14) for unreleased images. Validator PASS. `--require-all` correctly refuses while images are missing.
+- Unknown: whether Kaggle accepts decimal ages (the sample uses integers); the practice submission will tell us.
+- Tests: 12 passed (metric 4, splits 2, validator 6).
 
 ## Experiment log (real results only)
 | Experiment | 5-fold OOF RMSE | Notes |

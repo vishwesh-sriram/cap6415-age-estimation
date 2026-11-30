@@ -1,0 +1,14 @@
+# Final model configuration. Frozen once selected; change only with a new CV result.
+# Selected on 2026-11-30: 5-fold out-of-fold RMSE 4.792 (scripts/cv_heads.py, nested CV).
+name: kr_all6
+features:            # cached embeddings, see src/features.py and scripts/extract_all.sh
+  - clip_l14
+  - dinov2_b14
+  - dinov2_l14
+  - clip_l14_agetext
+  - siglip2_so400m
+  - siglip2_so400m_agetext
+head: kernel_ridge   # hyperparameters chosen by 5-fold GridSearchCV on the training data
+calibration: none    # isotonic looked promising (4.708) but is not yet trusted; see PROJECT_STATUS.md
+seed: 42
+missing_image_fill: train_mean   # placeholder for test rows whose image is not released yet
