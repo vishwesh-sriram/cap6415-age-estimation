@@ -51,6 +51,7 @@ def text_embeddings():
 def main():
     names, img = load_cached("clip_l14")  # already unit-length
     T = text_embeddings()
+    np.save(CACHE_DIR / "clip_l14_age_text.npy", T)  # reused by src/features.py (e.g. for mirrored images)
     sims = img @ T.T  # cosine similarity, shape (n_images, 110)
     np.savez(CACHE_DIR / "emb_clip_l14_agetext.npz", names=names, feats=sims.astype(np.float32))
 

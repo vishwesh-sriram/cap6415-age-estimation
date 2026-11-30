@@ -1,6 +1,6 @@
 # PROJECT_STATUS — CAP6415 Competition 1: Generative Prompt Age Estimation
 
-_Last updated: 2026-11-30 (Phase 3: first models)_
+_Last updated: 2026-11-30 (Phase 4: heads, calibration, augmentation tested)_
 
 **Project location:** `~/Projects/cap6415-age-estimation` (outside iCloud). **Environment:** `conda activate cap6415`.
 
@@ -82,7 +82,7 @@ Note: this project folder is inside **iCloud Drive**. That is fine for code, but
 
 ## Next action
 - User: confirm the Kaggle account is registered with vsriram2025@fau.edu (competition rule 1).
-- Next technical step: fix the 'shrinkage' bias (old ages under-predicted by about 3.3 years, ages 60–79 over-predicted by about 2.3) with non-linear heads (kernel ridge / SVR), calibration on out-of-fold predictions, and flip test-time augmentation. Then consider fine-tuning.
+- Next technical step: **better features**, because heads on the same features are 0.978 error-correlated. Options: (a) larger backbones (DINOv2 ViT-L/14, SigLIP SO400M), which need user approval to download about 3 GB; (b) face-crop features (OpenCV YuNet detector, MIT); (c) fine-tuning a backbone.
 - User: confirm the Kaggle account uses the FAU email.
 - User (later): find the exact deadline time on the Overview page.
 
@@ -98,7 +98,25 @@ Note: this project folder is inside **iCloud Drive**. That is fine for code, but
 | ridge_clip_l14+dinov2_b14 | 5.427 | |
 | **ridge_clip_l14+dinov2_b14+clip_l14_agetext** | **5.396** | current best; fold std 0.163 |
 
-All rows except the zero-shot one use StandardScaler + RidgeCV (alpha chosen by leave-one-out inside each training fold), with predictions clipped to [4, 103]. Embedding time on the M4 GPU: DINOv2 108 s and CLIP 155 s for 472 images.
+### Phase 4 ablation (features = clip_l14 + dinov2_b14 + clip_l14_agetext; nested 5×5 CV via `scripts/cv_heads.py`)
+| Variant | OOF RMSE | Snapped to 26 ages |
+|---|---|---|
+| ridge raw | 5.430 | 5.519 |
+| ridge + isotonic calibration | 5.344 | 5.553 |
+| **kernel ridge (RBF) raw** | **5.192** | 5.306 |
+| kernel ridge + isotonic calibration | 5.184 | 5.298 |
+| kernel ridge + flip TTA | 5.317 | 5.404 |
+| kernel ridge + flip-train + flip TTA | 5.291 | 5.338 |
+| SVR (RBF) raw | 5.267 | 5.386 |
+| SVR + linear calibration | 5.237 | 5.190 |
+| SVR + flip-train + TTA, isotonic | 5.240 | 5.345 |
+| average of kernel ridge + SVR | 5.201 | |
+| average of kernel ridge + SVR + ridge | 5.219 | |
+
+Conclusions: (1) a non-linear head helps (5.43 → 5.19); (2) **mirroring hurts**; (3) calibration gains (≤0.01) are within fold noise (per-fold std ≈0.2), so the default stays raw; (4) snapping hurts on average; (5) heads are almost interchangeable (error correlation 0.978), so averaging heads gives nothing. Gains must come from features.
+Kernel ridge chosen parameters: alpha 0.03–0.1, gamma 0.25/d (inside the grid, not at its edges).
+
+All rows of the Phase 3 table except the zero-shot one use StandardScaler + RidgeCV (alpha chosen by leave-one-out inside each training fold), with predictions clipped to [4, 103]. Embedding time on the M4 GPU: DINOv2 108 s and CLIP 155 s for 472 images.
 Error by age band (best model): RMSE 4.4 / 3.6 / 4.8 / 6.6 / 6.6 for 0–19 / 20–39 / 40–59 / 60–79 / 80+; mean errors +1.2 / −0.2 / +0.6 / +2.3 / −3.3.
 
 No submission made yet. Every score is also appended by the scripts to `results/experiments.csv`.

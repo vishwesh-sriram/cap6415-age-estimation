@@ -6,3 +6,21 @@ ridge_clip_l14_agetext,6.3808,StandardScaler+RidgeCV(LOO alpha) on frozen embedd
 ridge_clip_l14+dinov2_b14,5.4269,StandardScaler+RidgeCV(LOO alpha) on frozen embeddings; clip to [4,103]
 ridge_clip_l14+clip_l14_agetext,5.9568,StandardScaler+RidgeCV(LOO alpha) on frozen embeddings; clip to [4,103]
 ridge_clip_l14+dinov2_b14+clip_l14_agetext,5.3960,StandardScaler+RidgeCV(LOO alpha) on frozen embeddings; clip to [4,103]
+ridge_clip_l14+dinov2_b14+clip_l14_agetext_raw,5.4301,nested 5x5 CV; snapped=5.5186
+ridge_clip_l14+dinov2_b14+clip_l14_agetext_lin-cal,5.4229,nested 5x5 CV; snapped=5.5049
+ridge_clip_l14+dinov2_b14+clip_l14_agetext_iso-cal,5.3441,nested 5x5 CV; snapped=5.5529
+svr_clip_l14+dinov2_b14+clip_l14_agetext_raw,5.2667,nested 5x5 CV; snapped=5.3865
+svr_clip_l14+dinov2_b14+clip_l14_agetext_lin-cal,5.2367,nested 5x5 CV; snapped=5.1900
+svr_clip_l14+dinov2_b14+clip_l14_agetext_iso-cal,5.2835,nested 5x5 CV; snapped=5.5013
+kernel_ridge_clip_l14+dinov2_b14+clip_l14_agetext_raw,5.1919,nested 5x5 CV; snapped=5.3062
+kernel_ridge_clip_l14+dinov2_b14+clip_l14_agetext_lin-cal,5.1887,nested 5x5 CV; snapped=5.3033
+kernel_ridge_clip_l14+dinov2_b14+clip_l14_agetext_iso-cal,5.1844,nested 5x5 CV; snapped=5.2982
+kernel_ridge_clip_l14+dinov2_b14+clip_l14_agetext_tta_raw,5.3174,nested 5x5 CV; snapped=5.4044
+kernel_ridge_clip_l14+dinov2_b14+clip_l14_agetext_tta_lin-cal,5.3109,nested 5x5 CV; snapped=5.4136
+kernel_ridge_clip_l14+dinov2_b14+clip_l14_agetext_tta_iso-cal,5.3640,nested 5x5 CV; snapped=5.4925
+kernel_ridge_clip_l14+dinov2_b14+clip_l14_agetext_fliptrain_tta_raw,5.2910,nested 5x5 CV; snapped=5.3379
+kernel_ridge_clip_l14+dinov2_b14+clip_l14_agetext_fliptrain_tta_lin-cal,5.2789,nested 5x5 CV; snapped=5.3452
+kernel_ridge_clip_l14+dinov2_b14+clip_l14_agetext_fliptrain_tta_iso-cal,5.2665,nested 5x5 CV; snapped=5.3930
+svr_clip_l14+dinov2_b14+clip_l14_agetext_fliptrain_tta_raw,5.2778,nested 5x5 CV; snapped=5.5131
+svr_clip_l14+dinov2_b14+clip_l14_agetext_fliptrain_tta_lin-cal,5.2480,nested 5x5 CV; snapped=5.3817
+svr_clip_l14+dinov2_b14+clip_l14_agetext_fliptrain_tta_iso-cal,5.2404,nested 5x5 CV; snapped=5.3452

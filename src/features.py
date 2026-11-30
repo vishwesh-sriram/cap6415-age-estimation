@@ -1,0 +1,32 @@
+"""Build model input matrices from cached embeddings.
+
+Feature set names:
+  clip_l14          CLIP image embedding (768)
+  dinov2_b14        DINOv2 CLS + mean-patch embedding (1536)
+  clip_l14_agetext  CLIP similarity to "a photo of a N-year-old person", N=1..110 (110)
+flip=True returns the same features computed on left-right mirrored images.
+"""
+import numpy as np
+
+from src.embeddings import CACHE_DIR, load_cached
+
+
+def _one(name: str, flip: bool):
+    if name == "clip_l14_agetext":
+        names, img = load_cached("clip_l14", hflip=flip)
+        T = np.load(CACHE_DIR / "clip_l14_age_text.npy")  # written by scripts/clip_zero_shot.py
+        return names, img @ T.T
+    return load_cached(name, hflip=flip)
+
+
+def build(names, feature_sets, flip: bool = False) -> np.ndarray:
+    """Return an (n_images, n_features) matrix in the order of `names`."""
+    blocks = []
+    for fs in feature_sets:
+        cached_names, feats = _one(fs, flip)
+        idx = {n: i for i, n in enumerate(cached_names)}
+        missing = [n for n in names if n not in idx]
+        if missing:
+            raise KeyError(f"{len(missing)} images missing from cache '{fs}' (flip={flip}); re-run extraction")
+        blocks.append(feats[[idx[n] for n in names]])
+    return np.concatenate(blocks, axis=1).astype(np.float64)
