@@ -82,7 +82,6 @@ Note: this project folder is inside **iCloud Drive**. That is fine for code, but
 
 ## Next action
 - User: confirm the Kaggle account is registered with vsriram2025@fau.edu (competition rule 1).
-- User: approve (or not) a **practice submission** of `submissions/draft_2026-11-30_kr_all6.csv` (48 real predictions + 48 placeholders) to check that the format is accepted and how the public split is scored.
 - User: send the exact deadline from Overview → Timeline.
 - Next technical ideas: per-block feature weighting for the RBF kernel; re-check isotonic calibration (4.708 vs 4.792 raw); face-crop features; fine-tuning.
 - User: confirm the Kaggle account uses the FAU email.
@@ -148,4 +147,14 @@ Kernel ridge chosen parameters: alpha 0.03–0.1, gamma 0.25/d (inside the grid,
 All rows of the Phase 3 table except the zero-shot one use StandardScaler + RidgeCV (alpha chosen by leave-one-out inside each training fold), with predictions clipped to [4, 103]. Embedding time on the M4 GPU: DINOv2 108 s and CLIP 155 s for 472 images.
 Error by age band (best model): RMSE 4.4 / 3.6 / 4.8 / 6.6 / 6.6 for 0–19 / 20–39 / 40–59 / 60–79 / 80+; mean errors +1.2 / −0.2 / +0.6 / +2.3 / −3.3.
 
-No submission made yet. Every score is also appended by the scripts to `results/experiments.csv`.
+## Kaggle submissions (real)
+| # | Date (IST) | File | Public score | Public rank (at that time) | Notes |
+|---|---|---|---|---|---|
+| 1 | 2026-11-30 ~15:20 | draft_2026-11-30_kr_all6.csv | **5.38** | 5th of the visible entries | practice; 48 predicted + 48 placeholder rows; not selected as final |
+
+What submission 1 tells us:
+- Kaggle **accepts decimal ages** (the file had 4 decimals).
+- The placeholder rows (error RMS about 29.5) **are evidently not in the public score**: even a few of them would push the RMSE far above 5.38. So the public leaderboard is (essentially) the 48 released images, and the **private leaderboard = the 48 unreleased images**. The released 48 tell us nothing about the private score beyond being a second sample.
+- Public 5.38 vs CV 4.79: with only 48 images, the public RMSE has a standard error of roughly 0.4, and the CV best is also optimistic after about 20 comparisons. So the gap is consistent with noise plus selection bias. **Model choices stay CV-driven, not leaderboard-driven.**
+
+Every CV score is also appended by the scripts to `results/experiments.csv`.
