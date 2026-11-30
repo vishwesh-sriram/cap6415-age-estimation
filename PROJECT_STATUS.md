@@ -64,7 +64,7 @@ Note: this project folder is inside **iCloud Drive**. That is fine for code, but
 ## Open questions / blockers
 1. ~~Pretrained weights~~: RESOLVED. Allowed if OSI-licensed and commercial use is permitted (rule 6c).
 2. Submission limits: the final choice is 1 selected submission (confirmed). The daily limit is unknown; the Submit dialog should show it.
-3. Exact deadline time and timezone. When will the remaining 48 test images be released?
+3. Exact deadline time and timezone. **The Mac's clock is set to UTC+05:30 (India Standard Time)**, so the Kaggle deadline (usually shown in UTC) must be converted to local time. When will the remaining 48 test images be released?
 4. Is the 26-value age set in training the same set used for the test labels? (This affects whether rounding to allowed values helps; it has to be checked on validation first.)
 5. Leaderboard-to-marks conversion (ask the professor if needed).
 
@@ -75,13 +75,14 @@ Note: this project folder is inside **iCloud Drive**. That is fine for code, but
 - [x] Read brief, inspected folder, audited data (read-only), detected hardware.
 - [x] Read the Competition and Foundational rules, and the Data and Submissions tabs.
 - [x] Created the project folder outside iCloud, copied the data, built the native arm64 env and verified it.
-- [x] `git init` (branch main) and a `.gitignore` that excludes data/raw, images, weights and secrets. Files are staged; **no commit yet** (Git name/email not configured).
+- [x] `git init` (branch main) and a `.gitignore` that excludes data/raw, images, weights and secrets. First commit `659c7f0` (2026-11-30) by Vishwesh Sriram <vsriram2025@fau.edu> (repo-level git config). Commits carry a Claude co-author trailer, which also supports AI-use disclosure.
 - [x] `src/metrics.py` RMSE with 4 unit tests, plus `tests/test_splits.py` (2 tests). `pytest`: 6 passed.
 - [x] `scripts/audit_data.py` → `results/data_audit.md` and `results/age_distribution.png`. Findings: no corrupt files, 0 exact duplicates, 0 near duplicates (dHash ≤10/256; the closest pair is 31). Metadata is scrubbed, identical across files, and never used.
 - [x] `scripts/make_splits.py` → `data/splits/folds.csv`: 5-fold StratifiedKFold by age, seed 42, folds of 85/85/85/85/84, every age present in every fold (2–4 images each). No grouping needed (no near duplicates). No separate final hold-out: with 424 images, out-of-fold CV is the main judge of models.
 
 ## Next action
-- User: give the name and email to use for Git commits (the email can be GitHub's private noreply address).
+- User: confirm the Kaggle account is registered with vsriram2025@fau.edu (competition rule 1).
+- User: approve the Phase 3 model downloads (about 1–2.5 GB, stored in ~/.cache, not iCloud).
 - Next technical step: Phase 3 model 1, frozen pretrained image embeddings (CLIP / DINOv2, after checking licences) with Ridge regression, scored on the same 5 folds.
 - User: confirm the Kaggle account uses the FAU email.
 - User (later): find the exact deadline time on the Overview page.
