@@ -1,2 +1,8 @@
 experiment,cv_rmse,notes
 baseline_mean,29.4899,predict train-fold mean age; 5-fold stratified seed 42
+ridge_dinov2_b14,5.9504,StandardScaler+RidgeCV(LOO alpha) on frozen embeddings; clip to [4,103]
+ridge_clip_l14,5.9802,StandardScaler+RidgeCV(LOO alpha) on frozen embeddings; clip to [4,103]
+ridge_clip_l14_agetext,6.3808,StandardScaler+RidgeCV(LOO alpha) on frozen embeddings; clip to [4,103]
+ridge_clip_l14+dinov2_b14,5.4269,StandardScaler+RidgeCV(LOO alpha) on frozen embeddings; clip to [4,103]
+ridge_clip_l14+clip_l14_agetext,5.9568,StandardScaler+RidgeCV(LOO alpha) on frozen embeddings; clip to [4,103]
+ridge_clip_l14+dinov2_b14+clip_l14_agetext,5.3960,StandardScaler+RidgeCV(LOO alpha) on frozen embeddings; clip to [4,103]

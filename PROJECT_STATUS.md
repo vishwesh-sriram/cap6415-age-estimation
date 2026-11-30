@@ -1,6 +1,6 @@
 # PROJECT_STATUS — CAP6415 Competition 1: Generative Prompt Age Estimation
 
-_Last updated: 2026-11-30 (Phase 2 started: audit, split, baseline)_
+_Last updated: 2026-11-30 (Phase 3: first models)_
 
 **Project location:** `~/Projects/cap6415-age-estimation` (outside iCloud). **Environment:** `conda activate cap6415`.
 
@@ -82,14 +82,23 @@ Note: this project folder is inside **iCloud Drive**. That is fine for code, but
 
 ## Next action
 - User: confirm the Kaggle account is registered with vsriram2025@fau.edu (competition rule 1).
-- User: approve the Phase 3 model downloads (about 1–2.5 GB, stored in ~/.cache, not iCloud).
-- Next technical step: Phase 3 model 1, frozen pretrained image embeddings (CLIP / DINOv2, after checking licences) with Ridge regression, scored on the same 5 folds.
+- Next technical step: fix the 'shrinkage' bias (old ages under-predicted by about 3.3 years, ages 60–79 over-predicted by about 2.3) with non-linear heads (kernel ridge / SVR), calibration on out-of-fold predictions, and flip test-time augmentation. Then consider fine-tuning.
 - User: confirm the Kaggle account uses the FAU email.
 - User (later): find the exact deadline time on the Overview page.
 
 ## Experiment log (real results only)
 | Experiment | 5-fold OOF RMSE | Notes |
 |---|---|---|
-| baseline_mean | **29.490** | predict the training-fold mean age (about 52) for every image |
+| baseline_mean | 29.490 | predict the training-fold mean age (about 52) for every image |
+| clip_zero_shot (temperature 50) | 10.842 | no training; CLIP similarity to "a photo of a N-year-old person", N = 1..110; correlation 0.959 |
+| ridge_clip_l14_agetext | 6.381 | Ridge on 110 CLIP age-text similarities |
+| ridge_dinov2_b14 | 5.950 | DINOv2 ViT-B/14 (CLS + mean patch, 1536-d, 518px) |
+| ridge_clip_l14 | 5.980 | CLIP ViT-L/14 OpenAI image embedding (768-d) |
+| ridge_clip_l14+clip_l14_agetext | 5.957 | |
+| ridge_clip_l14+dinov2_b14 | 5.427 | |
+| **ridge_clip_l14+dinov2_b14+clip_l14_agetext** | **5.396** | current best; fold std 0.163 |
+
+All rows except the zero-shot one use StandardScaler + RidgeCV (alpha chosen by leave-one-out inside each training fold), with predictions clipped to [4, 103]. Embedding time on the M4 GPU: DINOv2 108 s and CLIP 155 s for 472 images.
+Error by age band (best model): RMSE 4.4 / 3.6 / 4.8 / 6.6 / 6.6 for 0–19 / 20–39 / 40–59 / 60–79 / 80+; mean errors +1.2 / −0.2 / +0.6 / +2.3 / −3.3.
 
 No submission made yet. Every score is also appended by the scripts to `results/experiments.csv`.
