@@ -3,7 +3,7 @@
 Feature set names:
   clip_l14          CLIP image embedding (768)
   dinov2_b14        DINOv2 CLS + mean-patch embedding (1536)
-  clip_l14_agetext  CLIP similarity to "a photo of a N-year-old person", N=1..110 (110)
+  <model>_agetext  similarity (CLIP or SigLIP) to "a photo of a N-year-old person", N=1..110 (110)
 flip=True returns the same features computed on left-right mirrored images.
 """
 import numpy as np
@@ -12,9 +12,10 @@ from src.embeddings import CACHE_DIR, load_cached
 
 
 def _one(name: str, flip: bool):
-    if name == "clip_l14_agetext":
-        names, img = load_cached("clip_l14", hflip=flip)
-        T = np.load(CACHE_DIR / "clip_l14_age_text.npy")  # written by scripts/clip_zero_shot.py
+    if name.endswith("_agetext"):
+        base = name[: -len("_agetext")]
+        names, img = load_cached(base, hflip=flip)
+        T = np.load(CACHE_DIR / f"{base}_age_text.npy")  # written by scripts/clip_zero_shot.py --model <base>
         return names, img @ T.T
     return load_cached(name, hflip=flip)
 

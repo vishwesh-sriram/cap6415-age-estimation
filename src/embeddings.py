@@ -5,8 +5,10 @@ in, and a vector describing it comes out. Those vectors are cached on disk, so t
 slow part runs only once.
 
 Models (licences checked against Kaggle rule 6c, which requires OSI licences that allow commercial use):
-  clip_l14   OpenAI CLIP ViT-L/14 via open_clip      (MIT)         -> 768 numbers
-  dinov2_b14 Meta DINOv2 ViT-B/14 via timm            (Apache-2.0)  -> 1536 numbers (CLS + mean patch)
+  clip_l14        OpenAI CLIP ViT-L/14 via open_clip             (MIT)         -> 768 numbers
+  siglip2_so400m  Google SigLIP 2 SO400M/16 @384 via open_clip   (Apache-2.0)  -> 1152 numbers
+  dinov2_b14      Meta DINOv2 ViT-B/14 via timm                  (Apache-2.0)  -> 1536 numbers (CLS + mean patch)
+  dinov2_l14      Meta DINOv2 ViT-L/14 via timm                  (Apache-2.0)  -> 2048 numbers (CLS + mean patch)
 """
 from pathlib import Path
 
@@ -27,21 +29,38 @@ def get_device() -> torch.device:
     return torch.device("cpu")
 
 
+# Image-text models from open_clip: name -> (architecture, pretrained tag)
+OPENCLIP_MODELS = {
+    "clip_l14": ("ViT-L-14", "openai"),                         # OpenAI CLIP, MIT
+    "siglip2_so400m": ("ViT-SO400M-16-SigLIP2-384", "webli"),   # Google SigLIP 2, Apache-2.0
+}
+# Self-supervised image models from timm: name -> timm model id
+DINO_MODELS = {
+    "dinov2_b14": "vit_base_patch14_dinov2.lvd142m",   # Meta DINOv2 ViT-B/14, Apache-2.0
+    "dinov2_l14": "vit_large_patch14_dinov2.lvd142m",  # Meta DINOv2 ViT-L/14, Apache-2.0
+}
+
+
+def load_openclip(name: str, device):
+    import open_clip
+    arch, tag = OPENCLIP_MODELS[name]
+    model, _, preprocess = open_clip.create_model_and_transforms(arch, pretrained=tag)
+    return model.to(device).eval(), preprocess, open_clip.get_tokenizer(arch)
+
+
 def load_model(name: str, device):
     """Return (model, preprocess, embed_fn). embed_fn maps an image batch tensor to features."""
-    if name == "clip_l14":
-        import open_clip
-        model, _, preprocess = open_clip.create_model_and_transforms("ViT-L-14", pretrained="openai")
-        model = model.to(device).eval()
+    if name in OPENCLIP_MODELS:
+        model, preprocess, _ = load_openclip(name, device)
 
         def embed(x):
             f = model.encode_image(x)
-            return f / f.norm(dim=-1, keepdim=True)  # unit length, the standard for CLIP
+            return f / f.norm(dim=-1, keepdim=True)  # unit length, the standard for CLIP-style models
         return model, preprocess, embed
 
-    if name == "dinov2_b14":
+    if name in DINO_MODELS:
         import timm
-        model = timm.create_model("vit_base_patch14_dinov2.lvd142m", pretrained=True, num_classes=0)
+        model = timm.create_model(DINO_MODELS[name], pretrained=True, num_classes=0)
         model = model.to(device).eval()
         cfg = timm.data.resolve_data_config({}, model=model)
         preprocess = timm.data.create_transform(**cfg)

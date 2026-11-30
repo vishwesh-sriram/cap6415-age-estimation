@@ -1,6 +1,6 @@
 # PROJECT_STATUS — CAP6415 Competition 1: Generative Prompt Age Estimation
 
-_Last updated: 2026-11-30 (Phase 4: heads, calibration, augmentation tested)_
+_Last updated: 2026-11-30 (Phase 4: larger backbones added)_
 
 **Project location:** `~/Projects/cap6415-age-estimation` (outside iCloud). **Environment:** `conda activate cap6415`.
 
@@ -82,7 +82,7 @@ Note: this project folder is inside **iCloud Drive**. That is fine for code, but
 
 ## Next action
 - User: confirm the Kaggle account is registered with vsriram2025@fau.edu (competition rule 1).
-- Next technical step: **better features**, because heads on the same features are 0.978 error-correlated. Options: (a) larger backbones (DINOv2 ViT-L/14, SigLIP SO400M), which need user approval to download about 3 GB; (b) face-crop features (OpenCV YuNet detector, MIT); (c) fine-tuning a backbone.
+- Next technical ideas: per-block feature weighting for the RBF kernel (large blocks currently dominate the distance); re-check isotonic calibration (4.708 vs 4.792 raw); face-crop features; fine-tuning. Also build the end-to-end predict + CSV-validation script before any submission.
 - User: confirm the Kaggle account uses the FAU email.
 - User (later): find the exact deadline time on the Overview page.
 
@@ -113,7 +113,25 @@ Note: this project folder is inside **iCloud Drive**. That is fine for code, but
 | average of kernel ridge + SVR | 5.201 | |
 | average of kernel ridge + SVR + ridge | 5.219 | |
 
-Conclusions: (1) a non-linear head helps (5.43 → 5.19); (2) **mirroring hurts**; (3) calibration gains (≤0.01) are within fold noise (per-fold std ≈0.2), so the default stays raw; (4) snapping hurts on average; (5) heads are almost interchangeable (error correlation 0.978), so averaging heads gives nothing. Gains must come from features.
+### Larger backbones (kernel ridge, nested 5×5 CV; downloads approved by the user 2026-11-30)
+New models: DINOv2 ViT-L/14 (timm, Apache-2.0, 2048-d, 367 s for 472 images) and SigLIP 2 SO400M/16 @384 (open_clip `ViT-SO400M-16-SigLIP2-384`/webli, Apache-2.0, 1152-d, 2.7 GB download). SigLIP 2 needed the `transformers` + `sentencepiece` tokenizer libraries, which were installed into the env (an initial run failed without them). SigLIP 2 zero-shot: RMSE 10.89, correlation 0.952.
+| Features | OOF RMSE (raw) | Snapped |
+|---|---|---|
+| dinov2_l14 | 5.444 | 5.550 |
+| siglip2_so400m_agetext | 5.295 | 5.315 |
+| siglip2_so400m | 5.060 | 5.258 |
+| clip + dinov2_l14 + clip_agetext | 5.121 | 5.233 |
+| siglip2 + siglip2_agetext | 4.977 | 5.123 |
+| clip + dinov2_b14 + dinov2_l14 + clip_agetext | 5.075 | 5.216 |
+| siglip2 + siglip2_agetext + dinov2_b14 + dinov2_l14 | 4.864 | 5.022 |
+| clip + dinov2_b14 + dinov2_l14 + clip_agetext + siglip2 | 4.807 | 4.903 |
+| **all six blocks** (clip, dinov2_b14, dinov2_l14, clip_agetext, siglip2, siglip2_agetext) | **4.792** | 4.907 |
+| all six + isotonic calibration | 4.708 | 4.835 |
+| all six + linear calibration | 4.779 | 4.892 |
+
+Best per-fold (raw): 4.78 / 4.87 / 5.11 / 4.83 / 4.33. By age band: 3.37 / 3.22 / 3.81 / 5.74 / 6.13 (80+ mean error −1.65). Caveat: about 20 configurations have now been compared on the same folds, so the best score is slightly optimistic (selection bias).
+
+Conclusions from the first Phase 4 table: (1) a non-linear head helps (5.43 → 5.19); (2) **mirroring hurts**; (3) calibration gains (≤0.01) are within fold noise (per-fold std ≈0.2), so the default stays raw; (4) snapping hurts on average; (5) heads are almost interchangeable (error correlation 0.978), so averaging heads gives nothing. Gains must come from features.
 Kernel ridge chosen parameters: alpha 0.03–0.1, gamma 0.25/d (inside the grid, not at its edges).
 
 All rows of the Phase 3 table except the zero-shot one use StandardScaler + RidgeCV (alpha chosen by leave-one-out inside each training fold), with predictions clipped to [4, 103]. Embedding time on the M4 GPU: DINOv2 108 s and CLIP 155 s for 472 images.

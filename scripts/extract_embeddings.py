@@ -20,7 +20,7 @@ from src.embeddings import CACHE_DIR, cache_path, extract, get_device  # noqa: E
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", required=True, choices=["clip_l14", "dinov2_b14"])
+    ap.add_argument("--model", required=True, choices=["clip_l14", "siglip2_so400m", "dinov2_b14", "dinov2_l14"])
     ap.add_argument("--hflip", action="store_true")
     ap.add_argument("--batch-size", type=int, default=16)
     a = ap.parse_args()

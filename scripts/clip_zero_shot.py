@@ -20,7 +20,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.data import load_folds  # noqa: E402
-from src.embeddings import CACHE_DIR, get_device, load_cached  # noqa: E402
+from src.embeddings import CACHE_DIR, OPENCLIP_MODELS, get_device, load_cached, load_openclip  # noqa: E402
 from src.metrics import rmse  # noqa: E402
 
 CANDIDATE_AGES = np.arange(1, 111)  # a generic range, NOT the 26 training values, to avoid baking in labels
@@ -33,12 +33,9 @@ TEMPLATES = [
 
 
 @torch.no_grad()
-def text_embeddings():
-    import open_clip
+def text_embeddings(name):
     device = get_device()
-    model, _, _ = open_clip.create_model_and_transforms("ViT-L-14", pretrained="openai")
-    model = model.to(device).eval()
-    tok = open_clip.get_tokenizer("ViT-L-14")
+    model, _, tok = load_openclip(name, device)
     per_age = []
     for a in CANDIDATE_AGES:
         t = model.encode_text(tok([tpl.format(a) for tpl in TEMPLATES]).to(device)).float()
@@ -49,11 +46,15 @@ def text_embeddings():
 
 
 def main():
-    names, img = load_cached("clip_l14")  # already unit-length
-    T = text_embeddings()
-    np.save(CACHE_DIR / "clip_l14_age_text.npy", T)  # reused by src/features.py (e.g. for mirrored images)
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default="clip_l14", choices=list(OPENCLIP_MODELS))
+    name = ap.parse_args().model
+    names, img = load_cached(name)  # already unit-length
+    T = text_embeddings(name)
+    np.save(CACHE_DIR / f"{name}_age_text.npy", T)  # reused by src/features.py (e.g. for mirrored images)
     sims = img @ T.T  # cosine similarity, shape (n_images, 110)
-    np.savez(CACHE_DIR / "emb_clip_l14_agetext.npz", names=names, feats=sims.astype(np.float32))
+    np.savez(CACHE_DIR / f"emb_{name}_agetext.npz", names=names, feats=sims.astype(np.float32))
 
     df = load_folds()
     idx = {n: i for i, n in enumerate(names)}
