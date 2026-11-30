@@ -1,6 +1,6 @@
 # PROJECT_STATUS — CAP6415 Competition 1: Generative Prompt Age Estimation
 
-_Last updated: 2026-11-30 (Phase 4: fine-tuning experiment 1 done)_
+_Last updated: 2026-11-30 (Phase 4: fine-tuning experiment 2 done; README drafted)_
 
 **Project location:** `~/Projects/cap6415-age-estimation` (outside iCloud). **Environment:** `conda activate cap6415`.
 
@@ -83,6 +83,8 @@ Note: this project folder is inside **iCloud Drive**. That is fine for code, but
 ## Next action
 - User: confirm the Kaggle account is registered with vsriram2025@fau.edu (competition rule 1).
 - User: send the exact deadline from Overview → Timeline.
+- Decision pending (user): adopt v4 = 0.8·v3 + 0.2·fine-tuned DINOv2-B (CV 4.395 vs 4.474)?
+- User: edit the README §8 AI-use disclosure in their own words.
 - Next technical ideas: the remaining weak spot is ages 60+ (RMSE about 5.8 vs about 2.8 below 40); possibly fine-tuning. All decisions via `scripts/repeated_cv.py` (4 splits).
 - User: confirm the Kaggle account uses the FAU email.
 - User (later): find the exact deadline time on the Overview page.
@@ -183,6 +185,14 @@ DINOv2 ViT-B/14 fine-tuned end-to-end on face crops at 224 px; head = LayerNorm 
 | blend 0.85·v3 + 0.15·FT (weight chosen per fold on the other 4: 0.85/0.80/0.85/0.85/0.85) | 4.304 | 4.686 | 4.633 | 4.248 | 4.255 | **4.431** |
 | fixed 50/50 blend | 4.41 | 4.90 | 4.78 | 4.45 | 4.42 | 4.598 |
 Error correlation v3 vs FT = 0.745 (vs 0.978 between two heads on the same features) → genuinely different mistakes. The blend improves **all 5 folds**, but only by 0.04. The fine-tuned model is better than v3 at ages 60–79 (5.42 vs 5.77) and worse elsewhere. Training RMSE was still about 5.2 years at epoch 12, about the same as validation → **under-trained**, so more epochs or a higher lr may help. Not yet in the final config (a fine-tune on all 424 images plus inference would need to be added to the pipeline).
+
+### Fine-tuning experiment 2: 20 epochs, backbone lr 4e-5 (otherwise identical); 59.6 min with caffeinate
+| | fold 0 | fold 1 | fold 2 | fold 3 | fold 4 | OOF |
+|---|---|---|---|---|---|---|
+| FT e20 lr 4e-5 alone | 5.200 | 6.260 | 5.258 | 5.054 | 5.001 | **5.375** |
+| blend 0.8·v3 + 0.2·FT (nested weights 0.80/0.75/0.80/0.80/0.80) | 4.237 | 4.743 | 4.551 | 4.186 | 4.190 | **4.395** |
+| v3 alone | 4.382 | 4.712 | 4.670 | 4.303 | 4.281 | 4.474 |
+Training RMSE at the last epoch ≈ 3.8 years (vs ≈ 5.2 in experiment 1), so the model now fits the training images better; validation alone is about the same (5.375 vs 5.404). Error correlation with v3 = 0.689. The blend beats v3 on 4/5 folds (fold 1 slightly worse), −0.079 overall; it helps ages 40–79 (60–79: 5.77 → 5.44). Averaging FT runs 1 and 2 before blending: 4.406 (no extra gain). Repeated CV was not run (about 1 h per split).
 
 Conclusions from the first Phase 4 table: (1) a non-linear head helps (5.43 → 5.19); (2) **mirroring hurts**; (3) calibration gains (≤0.01) are within fold noise (per-fold std ≈0.2), so the default stays raw; (4) snapping hurts on average; (5) heads are almost interchangeable (error correlation 0.978), so averaging heads gives nothing. Gains must come from features.
 Kernel ridge chosen parameters: alpha 0.03–0.1, gamma 0.25/d (inside the grid, not at its edges).
