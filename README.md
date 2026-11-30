@@ -55,6 +55,9 @@ Data audit (`scripts/audit_data.py` → `results/data_audit.md`): no corrupt fil
 * **Repeated CV for decisions**: one split can be lucky by about 0.1 RMSE, so every adopt/reject decision was re-checked on 4 different splits (seeds 42, 1, 2, 3; `scripts/repeated_cv.py`) and adopted only if it won on all 4.
 * The public leaderboard (48 images) is used as a sanity check only, never for tuning.
 
+### Fine-tuning experiment (documented, not in the final model)
+`src/finetune.py` fine-tunes DINOv2 ViT-B/14 end-to-end on the face crops (224 px; LayerNorm + Linear head on [CLS; mean patch]; MSE on the standardised age; AdamW with backbone lr 2e-5 or 4e-5 and head lr 1e-3; warm-up + cosine; mild crop/colour augmentation; fixed 12 or 20 epochs; about 35 s/epoch on the M4). Reproduce with `python scripts/finetune_cv.py --epochs 20 --lr-backbone 4e-5` and `python scripts/blend_oof.py <oof_v3> <oof_ft>`.
+
 ## 4. Results
 
 ### 4.1 Ablation (what each step contributed)
@@ -70,7 +73,7 @@ All rows are real runs. "Saved split" = seed-42 folds; "repeated" = mean over 4 
 | 5 | + DINOv2-L and SigLIP 2 (+ SigLIP 2 age-text): six full-image blocks | 4.792 | 4.849 |
 | 6 | + equal block weighting (v2) | 4.725 | 4.772 |
 | 7 | + face-crop embeddings from all four models (**v3, current final**) | **4.474** | **4.580** |
-| 8 | v3 blended 85/15 with fine-tuned DINOv2-B (experiment, not yet final) | 4.431 | |
+| 8 | v3 blended 80/20 with fine-tuned DINOv2-B (20 epochs; experiment, **not adopted**) | 4.395 | |
 
 ### 4.2 Things that did **not** help (tested, rejected)
 | Idea | Result | Decision |
@@ -81,7 +84,8 @@ All rows are real runs. "Saved split" = seed-42 folds; "repeated" = mean over 4 
 | Isotonic / linear calibration of predictions | helped on only 2 of 4 splits (mean −0.02) | rejected (inconsistent) |
 | Averaging kernel ridge + SVR on the same features | 5.192 → 5.201 (errors 0.978 correlated) | rejected |
 | Face-crop age-text features | 4.580 → 4.655 | rejected |
-| Fine-tuned DINOv2-B alone (12 epochs) | 5.404 | weaker alone; useful only in a blend |
+| Fine-tuned DINOv2-B alone (12 / 20 epochs) | 5.404 / 5.375 | weaker alone than the frozen-feature model |
+| Blend v3 + fine-tuned DINOv2-B (weight 0.8 chosen by nested CV) | 4.474 → 4.395, better on 4/5 folds | **not adopted**: evidence from a single split only; adds non-deterministic GPU training to the final pipeline. v3 kept for simplicity and exact reproducibility |
 
 ### 4.3 Error analysis (v3, out-of-fold)
 | True age band | RMSE (years) | Mean error |

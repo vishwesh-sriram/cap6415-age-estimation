@@ -1,6 +1,6 @@
 # PROJECT_STATUS — CAP6415 Competition 1: Generative Prompt Age Estimation
 
-_Last updated: 2026-11-30 (Phase 4: fine-tuning experiment 2 done; README drafted)_
+_Last updated: 2026-11-30 (Phase 5: final model frozen = v3; README drafted)_
 
 **Project location:** `~/Projects/cap6415-age-estimation` (outside iCloud). **Environment:** `conda activate cap6415`.
 
@@ -83,9 +83,9 @@ Note: this project folder is inside **iCloud Drive**. That is fine for code, but
 ## Next action
 - User: confirm the Kaggle account is registered with vsriram2025@fau.edu (competition rule 1).
 - User: send the exact deadline from Overview → Timeline.
-- Decision pending (user): adopt v4 = 0.8·v3 + 0.2·fine-tuned DINOv2-B (CV 4.395 vs 4.474)?
+- **DECISION (user, 2026-11-30): keep v3 as the final model.** The fine-tune blend (CV 4.395) is documented as an experiment but not adopted: the evidence is from 1 split only, and v3 is simpler, fully deterministic, and faster on the final day. `configs/best.yaml` (v3) is now frozen.
 - User: edit the README §8 AI-use disclosure in their own words.
-- Next technical ideas: the remaining weak spot is ages 60+ (RMSE about 5.8 vs about 2.8 below 40); possibly fine-tuning. All decisions via `scripts/repeated_cv.py` (4 splits).
+- Next: GitHub account + private repository + push (Phase 5); optional v3 practice upload after 05:30 IST; final-day runbook.
 - User: confirm the Kaggle account uses the FAU email.
 - User (later): find the exact deadline time on the Overview page.
 
