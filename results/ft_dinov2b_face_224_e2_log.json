@@ -1,0 +1,26 @@
+{
+ "config": {
+  "timm_name": "vit_base_patch14_dinov2.lvd142m",
+  "img_size": 224,
+  "batch_size": 16,
+  "epochs": 2,
+  "lr_backbone": 2e-05,
+  "lr_head": 0.001,
+  "weight_decay": 0.05,
+  "seed": 42
+ },
+ "folds": {
+  "0": [
+   {
+    "epoch": 1,
+    "train_rmse_years": 21.382,
+    "seconds": 29.0
+   },
+   {
+    "epoch": 2,
+    "train_rmse_years": 11.956,
+    "seconds": 28.5
+   }
+  ]
+ }
+}
