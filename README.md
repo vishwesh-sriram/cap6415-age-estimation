@@ -144,7 +144,7 @@ python scripts/validate_submission.py submissions/submission.csv
 # (final day: follow docs/FINAL_DAY.md)
 ```
 
-**Determinism:** the regression stage is deterministic (same inputs → same numbers; the mock hold-out reproduced CV fold 0 exactly). Embedding extraction on GPU can differ in the last decimal places across hardware; differences of about ±0.01 RMSE are expected. The final model's SHA-256 is recorded in `results/final_model_info.json`.
+**Determinism:** the regression stage is deterministic (same inputs → same numbers; the mock hold-out reproduced CV fold 0 exactly). Embedding extraction on GPU can differ in the last decimal places across hardware; differences of about ±0.01 RMSE are expected. The final model's SHA-256 is recorded in `results/final_model_info.json`. **Verified 2026-12-02:** a fresh clone of this repository reproduced the CV score, the mock hold-out, the model file hash and the submission exactly (`results/reproducibility.md`).
 
 ## 6. Repository layout
 

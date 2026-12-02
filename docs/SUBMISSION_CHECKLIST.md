@@ -37,7 +37,7 @@ solution complexity 10, leaderboard 20) and its section 11 checklist. ✅ = done
 | Package versions, hardware, seeds | README §5, `requirements-lock.txt`, `configs/best.yaml` (seed 42) | ✅ |
 | Saved split | `data/splits/folds.csv` | ✅ |
 | Final model hash | `results/final_model_info.json` | ✅ |
-| Clean rerun from a fresh copy of the GitHub repository | `results/reproducibility.md` | see that file |
+| Clean rerun from a fresh copy of the GitHub repository | `results/reproducibility.md`: CV 4.474, mock hold-out 4.382, identical model hash and predictions | ✅ 2026-12-02 |
 
 ## 4. Complexity and analysis
 
