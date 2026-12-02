@@ -204,16 +204,21 @@ Error by age band (best model): RMSE 4.4 / 3.6 / 4.8 / 6.6 / 6.6 for 0–19 / 20
 | # | Date (IST) | File | Public score | Public rank (at that time) | Notes |
 |---|---|---|---|---|---|
 | 1 | 2026-11-30 ~15:20 | draft_2026-11-30_kr_all6.csv | **5.38** | 5th of the visible entries | practice; 48 predicted + 48 placeholder rows; not selected as final |
+| 2 | 2026-12-02 | draft_2026-11-30_v3_face.csv | **5.12** | not recorded | v3 (frozen final model) on the 48 released images; 48 placeholder rows; not selected as final |
 
 What submission 1 tells us:
 - Kaggle **accepts decimal ages** (the file had 4 decimals).
 - The placeholder rows (error RMS about 29.5) **are evidently not in the public score**: even a few of them would push the RMSE far above 5.38. So the public leaderboard is (essentially) the 48 released images, and the **private leaderboard = the 48 unreleased images**. The released 48 tell us nothing about the private score beyond being a second sample.
 - Public 5.38 vs CV 4.79: with only 48 images, the public RMSE has a standard error of roughly 0.4, and the CV best is also optimistic after about 20 comparisons. So the gap is consistent with noise plus selection bias. **Model choices stay CV-driven, not leaderboard-driven.**
 
+What submission 2 tells us (reported by the author):
+- v3 improved the public score from 5.38 to **5.12** (-0.26) on the same 48 images. CV predicted an improvement too (saved split 4.792 -> 4.474, -0.32), so the leaderboard agrees with CV in direction and roughly in size.
+- The public score is still above CV (5.12 vs 4.47). As before, 48 images give a standard error of about 0.4, so this gap is within noise. No model change is made because of it; v3 stays frozen.
+
 Every CV score is also appended by the scripts to `results/experiments.csv`.
 
 ## 2026-12-02: Phase 6 preparation
-- Re-validated `submissions/draft_2026-11-30_v3_face.csv` (PASS: 96 rows, ages 4.89-98.59). It has real predictions for the 48 released test images; the other 48 rows are the training-mean placeholder (52.14). Not uploaded yet. A copy was placed in the iCloud folder for easy upload.
+- Re-validated `submissions/draft_2026-11-30_v3_face.csv` (PASS: 96 rows, ages 4.89-98.59). It has real predictions for the 48 released test images; the other 48 rows are the training-mean placeholder (52.14). The author uploaded it on 2026-12-02: public **5.12**. A copy was placed in the iCloud folder for easy upload.
 - Wrote `docs/FINAL_DAY.md` (step-by-step checklist for when the last 48 test images are released) and `scripts/compare_submissions.py` (checks that the 48 early images keep almost the same predictions and that the new rows are real predictions). Tested: the image-count command prints 48 today; all 13 unit tests pass.
 - GitHub: `gh` 2.106.0 installed; not signed in. The author's signup was blocked by GitHub ("Access is temporarily restricted"); retrying from another network or later.
 - Still needed from the author: exact deadline from Overview → Timeline; confirm the Kaggle account uses the FAU email; rewrite README §8 (AI-use disclosure) in their own words.

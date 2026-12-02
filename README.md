@@ -4,7 +4,7 @@
 
 Predict the **age written in the text prompt** that an open-source image generator was given when it created each portrait. Note that this is *not* the apparent age: a portrait generated for "51" can look 75. The metric is **RMSE** (root mean squared error, in years; lower is better).
 
-> **Status (2026-11-30):** best 5-fold cross-validation RMSE **4.474** on the saved split (repeated-CV mean **4.580** over 4 splits). Practice public-leaderboard score **5.38** with an earlier model (v1). The final private-leaderboard score is still pending. See [Results](#results).
+> **Status (2026-12-02):** best 5-fold cross-validation RMSE **4.474** on the saved split (repeated-CV mean **4.580** over 4 splits). Practice public-leaderboard score **5.12** with the final model v3 (5.38 with the earlier v1). The final private-leaderboard score is still pending. See [Results](#results).
 
 ---
 
@@ -102,6 +102,7 @@ Errors are smallest for children and young adults and roughly double after 60, w
 | Date (IST) | Submission | Public RMSE | Notes |
 |---|---|---|---|
 | 2026-11-30 | v1 (six full-image blocks, kernel ridge) | **5.38** | practice; 48 placeholder rows for unreleased images, which were evidently not scored |
+| 2026-12-02 | v3 (final model: 10 blocks incl. face crops, equal block weights) | **5.12** | practice on the same 48 released images; improvement of 0.26 matches the CV improvement (0.32) |
 | *pending* | final | *pending* | private score decides the ranking |
 
 ## 5. Reproduce
