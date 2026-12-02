@@ -1,6 +1,6 @@
 # PROJECT_STATUS — CAP6415 Competition 1: Generative Prompt Age Estimation
 
-_Last updated: 2026-12-02 (Phase 6: final-day runbook written; GitHub pending account creation)_
+_Last updated: 2026-12-02 (Phase 6: final-day runbook written; code on GitHub, private)_
 
 **Project location:** `~/Projects/cap6415-age-estimation` (outside iCloud). **Environment:** `conda activate cap6415`.
 
@@ -220,5 +220,6 @@ Every CV score is also appended by the scripts to `results/experiments.csv`.
 ## 2026-12-02: Phase 6 preparation
 - Re-validated `submissions/draft_2026-11-30_v3_face.csv` (PASS: 96 rows, ages 4.89-98.59). It has real predictions for the 48 released test images; the other 48 rows are the training-mean placeholder (52.14). The author uploaded it on 2026-12-02: public **5.12**. A copy was placed in the iCloud folder for easy upload.
 - Wrote `docs/FINAL_DAY.md` (step-by-step checklist for when the last 48 test images are released) and `scripts/compare_submissions.py` (checks that the 48 early images keep almost the same predictions and that the new rows are real predictions). Tested: the image-count command prints 48 today; all 13 unit tests pass.
-- GitHub: `gh` 2.106.0 installed; not signed in. The author's signup was blocked by GitHub ("Access is temporarily restricted"); retrying from another network or later.
+- GitHub: account **vishwesh-sriram** created (FAU email) after an earlier temporary signup block. Signed in with `gh auth login --web`; the token is in the macOS Keychain. `~/.config` on this Mac is owned by root, so `gh` keeps its settings in `~/.gh-config` (`export GH_CONFIG_DIR` added to `~/.zshrc`; backup `~/.zshrc.backup-2026-12-02`). Git uses `gh` as its credential helper for this repository only.
+- Repository: https://github.com/vishwesh-sriram/cap6415-age-estimation, **private**, branch `main`, 16 commits pushed and verified (remote head = local head a03acd2). Checked before upload: no images, weights, secrets or Kaggle data in any commit. Plan: keep private until the competition closes (it contains test predictions), invite the professor if required, then make it public after Dec 8.
 - Still needed from the author: exact deadline from Overview → Timeline; confirm the Kaggle account uses the FAU email; rewrite README §8 (AI-use disclosure) in their own words.
