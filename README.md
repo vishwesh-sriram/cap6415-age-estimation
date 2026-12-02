@@ -138,6 +138,7 @@ python scripts/mock_holdout.py              # end-to-end check on fold 0 (expect
 python scripts/train_final.py --config configs/best.yaml
 python scripts/predict.py --config configs/best.yaml --out submissions/submission.csv --require-all
 python scripts/validate_submission.py submissions/submission.csv
+# (final day: follow docs/FINAL_DAY.md)
 ```
 
 **Determinism:** the regression stage is deterministic (same inputs → same numbers; the mock hold-out reproduced CV fold 0 exactly). Embedding extraction on GPU can differ in the last decimal places across hardware; differences of about ±0.01 RMSE are expected. The final model's SHA-256 is recorded in `results/final_model_info.json`.
@@ -161,6 +162,7 @@ results/                   audit report, experiment log, model info, plots
 data/splits/folds.csv      the fixed CV split (image IDs and fold numbers only)
 submissions/               validated submission files
 checkpoints/README.md      how to obtain or recreate weights (no weights committed)
+docs/FINAL_DAY.md          step-by-step checklist for the final test-image release
 PROJECT_STATUS.md          detailed lab notebook of every step and decision
 ```
 

@@ -1,6 +1,6 @@
 # PROJECT_STATUS — CAP6415 Competition 1: Generative Prompt Age Estimation
 
-_Last updated: 2026-11-30 (Phase 5: final model frozen = v3; README drafted)_
+_Last updated: 2026-12-02 (Phase 6: final-day runbook written; GitHub pending account creation)_
 
 **Project location:** `~/Projects/cap6415-age-estimation` (outside iCloud). **Environment:** `conda activate cap6415`.
 
@@ -211,3 +211,9 @@ What submission 1 tells us:
 - Public 5.38 vs CV 4.79: with only 48 images, the public RMSE has a standard error of roughly 0.4, and the CV best is also optimistic after about 20 comparisons. So the gap is consistent with noise plus selection bias. **Model choices stay CV-driven, not leaderboard-driven.**
 
 Every CV score is also appended by the scripts to `results/experiments.csv`.
+
+## 2026-12-02: Phase 6 preparation
+- Re-validated `submissions/draft_2026-11-30_v3_face.csv` (PASS: 96 rows, ages 4.89-98.59). It has real predictions for the 48 released test images; the other 48 rows are the training-mean placeholder (52.14). Not uploaded yet. A copy was placed in the iCloud folder for easy upload.
+- Wrote `docs/FINAL_DAY.md` (step-by-step checklist for when the last 48 test images are released) and `scripts/compare_submissions.py` (checks that the 48 early images keep almost the same predictions and that the new rows are real predictions). Tested: the image-count command prints 48 today; all 13 unit tests pass.
+- GitHub: `gh` 2.106.0 installed; not signed in. The author's signup was blocked by GitHub ("Access is temporarily restricted"); retrying from another network or later.
+- Still needed from the author: exact deadline from Overview → Timeline; confirm the Kaggle account uses the FAU email; rewrite README §8 (AI-use disclosure) in their own words.
