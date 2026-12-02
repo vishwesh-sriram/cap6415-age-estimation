@@ -173,7 +173,7 @@ Repeated CV (`scripts/repeated_cv.py`, equal block weighting):
 | D: C + face age-text (×2) | 4.532 / 4.587 / 4.745 / 4.755 | 4.655 |
 | **E: C + DINOv2-L face (config v3)** | **4.474 / 4.514 / 4.648 / 4.683** | **4.580** |
 E beats A and C on 4/4 splits → adopted. Face age-text hurts (D), so it is not used.
-v3 by age band: 2.81 / 2.83 / 3.56 / 5.89 / 5.73 (0–19 … 80+); mean errors 60–79 +1.74, 80+ −2.08.
+v3 by age band: 2.81 / 2.83 / 3.56 / 5.89 / 5.73 (0–19 … 80+); mean errors 60–79 +1.74, 80+ −2.08. **Correction 2026-12-02:** these band numbers were printed by `cv_heads.py` for its best *variant*, which on that run was the linearly calibrated one (4.466, not adopted). The final v3 (uncalibrated, 4.474) gives 2.92 / 2.77 / 3.55 / 5.77 / 5.85, mean errors +0.95 / −0.05 / +0.71 / +1.64 / −2.38. README §4.3 fixed.
 Mock hold-out 4.382 = CV fold 0 ✓. Final model `kr_full6_face4_bweq` (alpha 0.03, gamma 0.025), sha256 a262527133d2f82d…. Draft `submissions/draft_2026-11-30_v3_face.csv` validated, not submitted. `scripts/extract_all.sh` now includes the face steps.
 
 ### Fine-tuning experiment 1 (2026-11-30; `src/finetune.py`, `scripts/finetune_cv.py`)

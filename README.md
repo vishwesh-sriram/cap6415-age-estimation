@@ -90,11 +90,13 @@ All rows are real runs. "Saved split" = seed-42 folds; "repeated" = mean over 4 
 ### 4.3 Error analysis (v3, out-of-fold)
 | True age band | RMSE (years) | Mean error |
 |---|---|---|
-| 0–19 | 2.81 | +0.40 |
-| 20–39 | 2.83 | −0.43 |
-| 40–59 | 3.56 | +0.57 |
-| 60–79 | 5.89 | +1.74 (too old) |
-| 80–103 | 5.73 | −2.08 (too young) |
+| 0–19 | 2.92 | +0.95 |
+| 20–39 | 2.77 | −0.05 |
+| 40–59 | 3.55 | +0.71 |
+| 60–79 | 5.77 | +1.64 (too old) |
+| 80–103 | 5.85 | −2.38 (too young) |
+
+*(Corrected 2026-12-02: an earlier version of this table showed the linearly calibrated variant, which was not adopted. These are the final v3 model's uncalibrated predictions, as reproduced in `notebooks/01_data_and_results.ipynb`.)*
 
 Errors are smallest for children and young adults and roughly double after 60, where the model "shrinks" predictions toward the middle. Visual age cues saturate in old age, and the generator's rendering of "64" vs "72" vs "85" overlaps.
 
@@ -158,12 +160,14 @@ src/                       library code
   finetune.py              end-to-end fine-tuning (experiment)
   validate.py              submission CSV checks
 scripts/                   runnable steps (each file starts with a usage note)
+notebooks/01_data_and_results.ipynb  data analysis, ablation chart, error analysis (run after step 6 of §5)
 tests/                     unit tests (metric, splits, validator, block weighting)
 results/                   audit report, experiment log, model info, plots
 data/splits/folds.csv      the fixed CV split (image IDs and fold numbers only)
 submissions/               validated submission files
 checkpoints/README.md      how to obtain or recreate weights (no weights committed)
 docs/FINAL_DAY.md          step-by-step checklist for the final test-image release
+docs/SUBMISSION_CHECKLIST.md  every course deliverable and where its evidence is
 PROJECT_STATUS.md          detailed lab notebook of every step and decision
 ```
 
