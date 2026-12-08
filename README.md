@@ -105,7 +105,7 @@ Errors are smallest for children and young adults and roughly double after 60, w
 |---|---|---|---|
 | 2026-11-30 | v1 (six full-image blocks, kernel ridge) | **5.38** | practice; 48 placeholder rows for unreleased images, which were evidently not scored |
 | 2026-12-02 | v3 (final model: 10 blocks incl. face crops, equal block weights) | **5.12** | practice on the same 48 released images; improvement of 0.26 matches the CV improvement (0.32) |
-| 2026-12-08 | final: v3 on all 96 test images (`submissions/final.csv`) | *to be added after upload* | private score (the 48 images released on Dec 8) decides the ranking |
+| 2026-12-08 | **final**: v3 on all 96 test images (`submissions/final.csv`) | **5.12** (10th public) | same public score as expected (the public 48 predictions are unchanged); the private score on the 48 images released on Dec 8 decides the ranking |
 
 ## 5. Reproduce
 

@@ -1,6 +1,6 @@
 # PROJECT_STATUS — CAP6415 Competition 1: Generative Prompt Age Estimation
 
-_Last updated: 2026-12-08 (final day: final.csv made for all 96 test images; awaiting the author's upload)_
+_Last updated: 2026-12-08 (final day: final.csv submitted, public 5.12, 10th; private score pending)_
 
 **Project location:** `~/Projects/cap6415-age-estimation` (outside iCloud). **Environment:** `conda activate cap6415`.
 
@@ -205,6 +205,7 @@ Error by age band (best model): RMSE 4.4 / 3.6 / 4.8 / 6.6 / 6.6 for 0–19 / 20
 |---|---|---|---|---|---|
 | 1 | 2026-11-30 ~15:20 | draft_2026-11-30_kr_all6.csv | **5.38** | 5th of the visible entries | practice; 48 predicted + 48 placeholder rows; not selected as final |
 | 2 | 2026-12-02 | draft_2026-11-30_v3_face.csv | **5.12** | not recorded | v3 (frozen final model) on the 48 released images; 48 placeholder rows; not selected as final |
+| 3 | 2026-12-08 evening | final.csv (iCloud copy FINAL_submission_v3_all96.csv) | **5.12** | 10th (reported by the author) | **final submission**: v3 on all 96 test images; public score unchanged as expected; private score pending |
 
 What submission 1 tells us:
 - Kaggle **accepts decimal ages** (the file had 4 decimals).
@@ -238,4 +239,4 @@ Every CV score is also appended by the scripts to `results/experiments.csv`.
 - `bash scripts/extract_all.sh` on 520 images (about 24 min; log `results/final_extract_2026-12-08.log`). Face found in all 48 new images (min score 0.68). Embeddings of the 472 earlier images unchanged (max difference 3e-7).
 - CV re-check 4.474 (unchanged). `train_final.py`: same model file (SHA-256 a262527133d2f82d…). `predict.py --require-all`: 96 predicted, 0 placeholder. `validate_submission.py`: PASS. `compare_submissions.py` vs the 5.12 draft: the 48 earlier images identical (max difference 0.000), 48 new rows with 48 distinct values (7.5-96.7, mean 49.3): PASS.
 - Public leaderboard snapshot (author's download, 11:51 UTC): 31 teams, best 4.34; the author's 5.12 is about 10th-11th.
-- `submissions/final.csv` copied to iCloud "Course submission/kaggle/FINAL_submission_v3_all96.csv". **Not uploaded yet: the author uploads it and selects it as the final submission.**
+- `submissions/final.csv` copied to iCloud "Course submission/kaggle/FINAL_submission_v3_all96.csv". Uploaded by the author on 2026-12-08: public **5.12**, 10th. Selection as the final submission to be confirmed with a screenshot.
