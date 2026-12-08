@@ -188,7 +188,7 @@ No external age datasets were used. No hand labelling of test images (Kaggle rul
 ## 8. AI-use disclosure
 
 As required by the competition rules ("Any use of AI needs to be disclosed"):
-This project was developed with **Claude Code (Anthropic)** as a tutor and coding assistant. Claude Code explained the concepts, and helped to write codes.
+This project was developed with **Claude Code (Anthropic)** as a tutor and coding assistant. Claude Code explained the concepts, and helped to write codes. Claude Code was also used to push the Git repository to GitHub.
 
 ## 9. Limitations
 
