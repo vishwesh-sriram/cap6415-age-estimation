@@ -1,0 +1,44 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/anaconda3/envs/cap6415/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+device=mps  model=clip_l14  source=full  hflip=False  images=520 (424 train + 96 released test)
+saved emb_clip_l14.npz: shape (520, 768), 43.4s (83 ms/image)
+device=mps  model=dinov2_b14  source=full  hflip=False  images=520 (424 train + 96 released test)
+saved emb_dinov2_b14.npz: shape (520, 1536), 84.3s (162 ms/image)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device=mps  model=dinov2_l14  source=full  hflip=False  images=520 (424 train + 96 released test)
+saved emb_dinov2_l14.npz: shape (520, 2048), 326.0s (627 ms/image)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device=mps  model=siglip2_so400m  source=full  hflip=False  images=520 (424 train + 96 released test)
+saved emb_siglip2_so400m.npz: shape (520, 1152), 205.4s (395 ms/image)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/anaconda3/envs/cap6415/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+zero-shot (softmax temperature 50): RMSE 10.842, corr 0.959
+zero-shot (softmax temperature 100): RMSE 14.273, corr 0.960
+zero-shot (softmax temperature 200): RMSE 15.583, corr 0.960
+saved similarity features: 110 per image
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+zero-shot (softmax temperature 50): RMSE 10.891, corr 0.952
+zero-shot (softmax temperature 100): RMSE 11.179, corr 0.952
+zero-shot (softmax temperature 200): RMSE 11.386, corr 0.954
+saved similarity features: 110 per image
+[ WARN:0@0.211] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+images: 520  face found: 519  fallback (no face): 1  multiple faces: 4
+face width px: median 260, min 96, max 460; crop side px: median 419
+no-face images: ['eva4d3o0.jpg']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/anaconda3/envs/cap6415/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+device=mps  model=clip_l14  source=face  hflip=False  images=520 (424 train + 96 released test)
+saved emb_clip_l14_face.npz: shape (520, 768), 65.5s (126 ms/image)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device=mps  model=dinov2_b14  source=face  hflip=False  images=520 (424 train + 96 released test)
+saved emb_dinov2_b14_face.npz: shape (520, 1536), 116.4s (224 ms/image)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device=mps  model=dinov2_l14  source=face  hflip=False  images=520 (424 train + 96 released test)
+saved emb_dinov2_l14_face.npz: shape (520, 2048), 389.9s (750 ms/image)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+device=mps  model=siglip2_so400m  source=face  hflip=False  images=520 (424 train + 96 released test)
+saved emb_siglip2_so400m_face.npz: shape (520, 1152), 222.8s (428 ms/image)
+All embeddings extracted.

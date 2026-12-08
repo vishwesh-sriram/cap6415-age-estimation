@@ -16,7 +16,7 @@ conda activate cap6415
 
 ## 1. Get the new images
 
-1. On the competition's **Data** tab, download the updated data.
+1. On the competition's **Data** tab, download the updated data. (In 2026 the final test set was **not** in the Kaggle download: it was a separate "TEST SET – FAU OneDrive link" on the Data tab, a ZIP with a `test/` folder of 48 JPGs.)
 2. Look at where the new images are. If they are in a new folder (for example `images/test/`), copy those
    `.jpg` files into `data/raw/images/validation/`. Do **not** delete or rename the existing 48 images.
 3. If the download includes a new `test.csv` or `sample-solution.csv`, compare it with ours before

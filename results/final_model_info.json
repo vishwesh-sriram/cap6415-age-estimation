@@ -24,7 +24,7 @@
     "gamma": 0.024999999999999994
   },
   "n_train": 424,
-  "train_seconds": 5.3,
+  "train_seconds": 5.8,
   "python": "3.11.18",
   "machine": "arm64",
   "sklearn": "1.9.1",

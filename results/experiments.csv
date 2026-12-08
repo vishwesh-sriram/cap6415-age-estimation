@@ -156,8 +156,8 @@ kernel_ridge_clip_l14+dinov2_b14+dinov2_l14+clip_l14_agetext+siglip2_so400m+sigl
 kernel_ridge_clip_l14+dinov2_b14+dinov2_l14+clip_l14_agetext+siglip2_so400m+siglip2_so400m_agetext+dinov2_b14_face+clip_l14_face+siglip2_so400m_face+dinov2_l14_face_bw-equal_seed3_raw,4.6827,nested 5x5 CV; snapped=4.8152
 kernel_ridge_clip_l14+dinov2_b14+dinov2_l14+clip_l14_agetext+siglip2_so400m+siglip2_so400m_agetext+dinov2_b14_face+clip_l14_face+siglip2_so400m_face+dinov2_l14_face_bw-equal_seed3_lin-cal,4.6837,nested 5x5 CV; snapped=4.8047
 kernel_ridge_clip_l14+dinov2_b14+dinov2_l14+clip_l14_agetext+siglip2_so400m+siglip2_so400m_agetext+dinov2_b14_face+clip_l14_face+siglip2_so400m_face+dinov2_l14_face_bw-equal_seed3_iso-cal,4.7392,nested 5x5 CV; snapped=4.8355
+ft_dinov2b_face_224_e12,5.4041,fine-tuned DINOv2-B on face 224px; fixed 12 epochs; saved split
+ft_dinov2b_face_224_e20_lrb4e-05,5.3754,fine-tuned DINOv2-B on face 224px; fixed 20 epochs; saved split
 kernel_ridge_clip_l14+dinov2_b14+dinov2_l14+clip_l14_agetext+siglip2_so400m+siglip2_so400m_agetext+dinov2_b14_face+clip_l14_face+siglip2_so400m_face+dinov2_l14_face_bw-equal_raw,4.4739,nested 5x5 CV; snapped=4.5493
 kernel_ridge_clip_l14+dinov2_b14+dinov2_l14+clip_l14_agetext+siglip2_so400m+siglip2_so400m_agetext+dinov2_b14_face+clip_l14_face+siglip2_so400m_face+dinov2_l14_face_bw-equal_lin-cal,4.4663,nested 5x5 CV; snapped=4.5934
 kernel_ridge_clip_l14+dinov2_b14+dinov2_l14+clip_l14_agetext+siglip2_so400m+siglip2_so400m_agetext+dinov2_b14_face+clip_l14_face+siglip2_so400m_face+dinov2_l14_face_bw-equal_iso-cal,4.6774,nested 5x5 CV; snapped=4.8555
-ft_dinov2b_face_224_e12,5.4041,fine-tuned DINOv2-B on face 224px; fixed 12 epochs; saved split
-ft_dinov2b_face_224_e20_lrb4e-05,5.3754,fine-tuned DINOv2-B on face 224px; fixed 20 epochs; saved split

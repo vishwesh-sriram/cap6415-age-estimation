@@ -1,6 +1,6 @@
 # PROJECT_STATUS — CAP6415 Competition 1: Generative Prompt Age Estimation
 
-_Last updated: 2026-12-02 (Phase 6: final-day runbook written; code on GitHub, private)_
+_Last updated: 2026-12-08 (final day: final.csv made for all 96 test images; awaiting the author's upload)_
 
 **Project location:** `~/Projects/cap6415-age-estimation` (outside iCloud). **Environment:** `conda activate cap6415`.
 
@@ -230,3 +230,12 @@ Every CV score is also appended by the scripts to `results/experiments.csv`.
 - **Clean rerun** from a fresh GitHub clone (commit fd893c1): 13 tests pass; embeddings identical (max difference 0.0); CV 4.474 with identical per-fold scores; mock hold-out 4.382; model SHA-256 identical (a262527133d2f82d…); submission CSV identical. 24 minutes on the M4. Report: `results/reproducibility.md`.
 - Created `results/leaderboard/` for screenshots, and an iCloud folder "Course submission" (GitHub link, checklist, practice CSV clearly named NOT_FINAL, screenshots folder, source-code ZIP).
 - Still the author's: leaderboard screenshots; course-portal instructions and exact deadline; professor access; README §8 in own words; final Kaggle submission when the last 48 images are released.
+
+## 2026-12-08: Final day
+- Kaggle Overview (screenshot ~17:15 IST): competition closes in "17 hours" (about 10:00-10:30 IST on Dec 9; exact minute not verified). Evaluation: RMSE. Overview text: up to 4 public submissions, private scored once; test images released 24 h before the deadline.
+- The Kaggle data download of Dec 8 was byte-identical to the Nov 30 data (still 48 test images). The final test set was on the Data tab as "TEST SET - FAU OneDrive link"; the author downloaded `GenerativePromptAgeEstimation-testset.zip` (48 JPGs in `test/`).
+- Checks before use: exactly the 48 test IDs that were missing; no overlap with the released 48 or with training names; all 640x640 RGB and readable. Copied into `data/raw/images/validation/` (now 96/96). Old features backed up to `data/cache/pre_final_backup/`.
+- `bash scripts/extract_all.sh` on 520 images (about 24 min; log `results/final_extract_2026-12-08.log`). Face found in all 48 new images (min score 0.68). Embeddings of the 472 earlier images unchanged (max difference 3e-7).
+- CV re-check 4.474 (unchanged). `train_final.py`: same model file (SHA-256 a262527133d2f82d…). `predict.py --require-all`: 96 predicted, 0 placeholder. `validate_submission.py`: PASS. `compare_submissions.py` vs the 5.12 draft: the 48 earlier images identical (max difference 0.000), 48 new rows with 48 distinct values (7.5-96.7, mean 49.3): PASS.
+- Public leaderboard snapshot (author's download, 11:51 UTC): 31 teams, best 4.34; the author's 5.12 is about 10th-11th.
+- `submissions/final.csv` copied to iCloud "Course submission/kaggle/FINAL_submission_v3_all96.csv". **Not uploaded yet: the author uploads it and selects it as the final submission.**
