@@ -1,6 +1,6 @@
 # PROJECT_STATUS — CAP6415 Competition 1: Generative Prompt Age Estimation
 
-_Last updated: 2026-12-08 (final day: final.csv submitted, public 5.12, 10th; private score pending)_
+_Last updated: 2026-12-08 (final.csv submitted, public 5.12, 10th; repository public; private score pending)_
 
 **Project location:** `~/Projects/cap6415-age-estimation` (outside iCloud). **Environment:** `conda activate cap6415`.
 
@@ -240,3 +240,4 @@ Every CV score is also appended by the scripts to `results/experiments.csv`.
 - CV re-check 4.474 (unchanged). `train_final.py`: same model file (SHA-256 a262527133d2f82d…). `predict.py --require-all`: 96 predicted, 0 placeholder. `validate_submission.py`: PASS. `compare_submissions.py` vs the 5.12 draft: the 48 earlier images identical (max difference 0.000), 48 new rows with 48 distinct values (7.5-96.7, mean 49.3): PASS.
 - Public leaderboard snapshot (author's download, 11:51 UTC): 31 teams, best 4.34; the author's 5.12 is about 10th-11th.
 - `submissions/final.csv` copied to iCloud "Course submission/kaggle/FINAL_submission_v3_all96.csv". Uploaded by the author on 2026-12-08: public **5.12**, 10th. Selection as the final submission to be confirmed with a screenshot.
+- 2026-12-08 evening: the TA asked by email for the GitHub link (cc Dr. Adzic) and for the repository to be **public**. Before switching, the repository was scanned again: no passwords, tokens, Kaggle images or personal data (the author's FAU email appears in commit metadata). The author chose to make it public immediately, accepting that `submissions/final.csv` is visible while Kaggle is still open (~14 h left). Visibility changed to **PUBLIC**; an anonymous request returns HTTP 200.

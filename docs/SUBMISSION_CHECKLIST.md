@@ -9,8 +9,8 @@ solution complexity 10, leaderboard 20) and its section 11 checklist. ✅ = done
 | Deliverable | Where | Status |
 |---|---|---|
 | Final Kaggle submission (CSV `Image,Age`, all 96 test images), **selected** as the final entry | Kaggle → Submissions | ⏳ needs the last 48 test images; follow `docs/FINAL_DAY.md` |
-| GitHub repository with code and documentation | https://github.com/vishwesh-sriram/cap6415-age-estimation | ✅ created and pushed (private until the competition closes) |
-| Professor can open the repository | GitHub → Settings → Collaborators, or make it public after the deadline | 👤 ask how the professor wants access |
+| GitHub repository with code and documentation | https://github.com/vishwesh-sriram/cap6415-age-estimation | ✅ **public** (TA's request, 2026-12-08) |
+| Professor can open the repository | public link | ✅ public; 👤 email the link to the TA, cc Dr. Adzic |
 | Course-portal submission (repository link and anything else the portal asks for) | course portal | 👤 check the portal's instructions and deadline |
 
 ## 2. Repository contents the brief asks for
